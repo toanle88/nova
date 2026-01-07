@@ -51,7 +51,7 @@ function SortableExperienceCard({
 
   const { updateSection } = useResumeStore();
 
-  const handleUpdate = (field: keyof ExperienceItem, value: any) => {
+  const handleUpdate = (field: keyof ExperienceItem, value: string | boolean) => {
     updateSection('experience', resumeData.experience.map((item) =>
       item.id === exp.id ? { ...item, [field]: value } : item
     ));
@@ -90,11 +90,7 @@ function SortableExperienceCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`card border transition-shadow ${
-        isEditing
-          ? 'border-primary shadow-xl bg-base-100'
-          : 'border-base-300 bg-base-200 shadow-sm hover:shadow-md'
-      }`}
+      className={`card border transition-shadow border-primary shadow-xl bg-base-100`}
     >
       <div className="card-body p-6">
         {/* Header */}
@@ -331,7 +327,7 @@ export default function ExperienceEditor() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between sticky top-0 bg-base-100 py-4 border-b border-base-300 -mx-6 px-6 z-10">
+      <div className="flex items-center justify-between sticky top-0 bg-base-300 py-4 border-b border-base-300 -mx-6 px-6 z-10">
         <h3 className="text-xl font-bold">Work Experience</h3>
         <button onClick={handleAddNew} className="btn btn-primary btn-sm">
           + Add Experience

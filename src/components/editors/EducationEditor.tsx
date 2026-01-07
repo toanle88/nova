@@ -46,7 +46,7 @@ function SortableEducationCard({
 
   const { updateSection } = useResumeStore();
 
-  const handleUpdate = (field: keyof EducationItem, value: any) => {
+  const handleUpdate = (field: keyof EducationItem, value: string | boolean) => {
     updateSection(
       "education",
       resumeData.education.map((item) =>
@@ -102,11 +102,7 @@ function SortableEducationCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`card border transition-shadow ${
-        isEditing
-          ? "border-primary shadow-xl bg-base-100"
-          : "border-base-300 bg-base-200 shadow-sm hover:shadow-md"
-      }`}
+      className={`card border transition-shadow border-primary shadow-xl bg-base-100`}
     >
       <div className="card-body p-6">
         <div className="flex items-start justify-between gap-4 pb-5 border-b border-base-300/50">

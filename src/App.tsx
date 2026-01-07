@@ -61,10 +61,10 @@ function App() {
 
     // We apply "text-primary" and "border-primary" here so the accentColor variable works
     const baseHeadingClass = `
-      text-2xl font-bold border-b-2 pb-3 mb-6 tracking-wide
-      ${template === "classic" && "border-primary"}
+      text-2xl font-bold border-b-1 pb-3 mb-2 tracking-wide
+      ${template === "classic" && ""}
       ${template === "elegant" && "border-gray-300 font-serif text-gray-800"}
-      ${template === "bold" && "border-black uppercase text-black"}
+      ${template === "bold" && "border-b-2 border-black uppercase text-black"}
       ${template === "minimal" && "border-gray-200 text-xl text-primary"}
     `;
 
@@ -100,28 +100,43 @@ function App() {
               {heading.phone && <span>{heading.phone}</span>}
               {heading.location && <span>{heading.location}</span>}
               {heading.linkedin && (
-                <a
-                  href={`https://${heading.linkedin}`}
-                  className="link text-primary"
-                >
-                  {heading.linkedin}
-                </a>
+                <div>
+                  <a
+                    href={`https://${heading.linkedin}`}
+                    className="link text-primary print:hidden"
+                  >
+                    {heading.linkedin}
+                  </a>
+                  <span className="hidden print:inline link text-primary">
+                    {heading.linkedin}
+                  </span>
+                </div>
               )}
               {heading.github && (
-                <a
-                  href={`https://${heading.github}`}
-                  className="link text-primary"
-                >
-                  {heading.github}
-                </a>
+                <div>
+                  <a
+                    href={`https://${heading.github}`}
+                    className="link text-primary print:hidden"
+                  >
+                    {heading.github}
+                  </a>
+                  <span className="hidden print:inline link text-primary">
+                    {heading.github}
+                  </span>
+                </div>
               )}
               {heading.website && (
-                <a
-                  href={`https://${heading.website}`}
-                  className="link text-primary"
-                >
-                  {heading.website}
-                </a>
+                <div>
+                  <a
+                    href={`https://${heading.website}`}
+                    className="link text-primary print:hidden"
+                  >
+                    {heading.website}
+                  </a>
+                  <span className="hidden print:inline link text-primary">
+                    {heading.website}
+                  </span>
+                </div>
               )}
             </div>
           </header>
@@ -130,9 +145,9 @@ function App() {
       case "summary":
         return summary ? (
           <section key="summary" className="mb-6">
-            <h2 style={{ color: accentColor }} className={baseHeadingClass}>
+            <div style={{ color: accentColor }} className={baseHeadingClass}>
               Summary
-            </h2>
+            </div>
             <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
               {summary}
             </p>
@@ -142,21 +157,24 @@ function App() {
       case "experience":
         return experience.length > 0 ? (
           <section key="experience" className="mb-6">
-            <h2 style={{ color: accentColor }} className={baseHeadingClass}>
+            <div style={{ color: accentColor }} className={baseHeadingClass}>
               Experience
-            </h2>
+            </div>
             {experience.map((exp) => (
               <div key={exp.id} className="mb-6 last:mb-0">
-                <div className="flex justify-between items-start flex-wrap gap-2">
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900">
+                <div className="flex justify-between items-baseline gap-2">
+                  {/* Changed: Removed flex-wrap, changed items-start to items-baseline for better text alignment */}
+                  <div className="flex-1">
+                    {/* Added flex-1 to ensure the left side takes up remaining space */}
+                    <div className="text-xl font-semibold text-gray-900">
                       {exp.position}
-                    </h3>
+                    </div>
                     <p className="text-gray-600">
                       {exp.company} • {exp.location}
                     </p>
                   </div>
-                  <p className="text-sm text-gray-600 font-medium">
+                  <p className="text-sm text-gray-600 font-medium whitespace-nowrap">
+                    {/* Added whitespace-nowrap to prevent the date itself from breaking into two lines */}
                     {exp.startDate} –{" "}
                     {exp.current ? "Present" : exp.endDate || "Present"}
                   </p>
@@ -176,22 +194,25 @@ function App() {
       case "education":
         return education.length > 0 ? (
           <section key="education" className="mb-6">
-            <h2 style={{ color: accentColor }} className={baseHeadingClass}>
+            <div style={{ color: accentColor }} className={baseHeadingClass}>
               Education
-            </h2>
+            </div>
             {education.map((edu) => (
               <div key={edu.id} className="mb-6 last:mb-0">
-                <div className="flex justify-between items-start flex-wrap gap-2">
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900">
+                <div className="flex justify-between items-baseline gap-2">
+                  {/* Removed flex-wrap and changed items-start to items-baseline */}
+                  <div className="flex-1">
+                    {/* Added flex-1 to push the date to the far right */}
+                    <div className="text-xl font-semibold text-gray-900">
                       {edu.school}
-                    </h3>
+                    </div>
                     <p className="text-gray-700">
                       {edu.degree} {edu.field && `in ${edu.field}`}
                       {edu.gpa && ` • GPA: ${edu.gpa}`}
                     </p>
                   </div>
-                  <p className="text-sm text-gray-600 font-medium">
+                  <p className="text-sm text-gray-600 font-medium whitespace-nowrap">
+                    {/* Added whitespace-nowrap to keep the date on one line during print */}
                     {edu.startDate} –{" "}
                     {edu.current ? "Present" : edu.endDate || "Present"}
                   </p>
@@ -213,26 +234,34 @@ function App() {
       case "projects":
         return projects.length > 0 ? (
           <section key="projects" className="mb-6">
-            <h2 style={{ color: accentColor }} className={baseHeadingClass}>
+            <div style={{ color: accentColor }} className={baseHeadingClass}>
               Projects
-            </h2>
+            </div>
             {projects.map((proj) => (
               <div key={proj.id} className="mb-6 last:mb-0">
-                <div className="flex justify-between items-start flex-wrap gap-2">
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900">
+                <div className="flex justify-between items-baseline gap-2">
+                  {/* Removed flex-wrap to force same-line layout during print */}
+                  <div className="flex-1">
+                    {/* Added flex-1 to push the date to the right edge */}
+                    <div className="text-xl font-semibold text-gray-900">
                       {proj.name}
-                      {proj.link && (
+                    </div>
+                    {proj.link && (
+                      <span>
+                        {/* This text is visible on screen but hidden on print */}
                         <a
                           href={proj.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="ml-2 text-primary hover:underline text-sm"
+                          className="text-primary text-sm print:hidden"
                         >
-                          ↗
+                          {proj.link}
                         </a>
-                      )}
-                    </h3>
+
+                        {/* This icon (or short text) could be shown on print if you prefer */}
+                        <span className="hidden print:inline text-xs text-gray-400">
+                          {proj.link}
+                        </span>
+                      </span>
+                    )}
                     {proj.description && (
                       <p className="text-gray-700 mt-1">{proj.description}</p>
                     )}
@@ -252,7 +281,8 @@ function App() {
                       </div>
                     )}
                   </div>
-                  <p className="text-sm text-gray-600 font-medium">
+                  <p className="text-sm text-gray-600 font-medium whitespace-nowrap">
+                    {/* Added whitespace-nowrap to keep the date from breaking */}
                     {proj.startDate} –{" "}
                     {proj.current ? "Present" : proj.endDate || "Present"}
                   </p>
@@ -274,9 +304,9 @@ function App() {
       case "skills":
         return skills.length > 0 ? (
           <section key="skills" className="mb-6">
-            <h2 style={{ color: accentColor }} className={baseHeadingClass}>
+            <div style={{ color: accentColor }} className={baseHeadingClass}>
               Skills
-            </h2>
+            </div>
             <div className="grid grid-cols-2 gap-x-6">
               {skills.map((skill) => (
                 <div key={skill.id}>
@@ -311,9 +341,9 @@ function App() {
       case "customSections":
         return customSections.map((sec) => (
           <section key={sec.id} className="mb-6">
-            <h2 style={{ color: accentColor }} className={baseHeadingClass}>
+            <div style={{ color: accentColor }} className={baseHeadingClass}>
               {sec.title}
-            </h2>
+            </div>
             {sec.items.some((i) => i.trim()) && (
               <ul className="list-disc list-inside space-y-1 text-gray-700">
                 {sec.items
@@ -351,7 +381,7 @@ function App() {
       {/* Right: Editor Sidebar */}
       <div className="w-1/2 overflow-y-auto p-6 print:hidden border-l border-base-300">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-purple-700">RESUME</h2>
+          <div className="text-2xl font-bold text-purple-700">RESUME</div>
 
           <div className="flex gap-2">
             <button onClick={handleSave} className="btn btn-sm btn-primary">
@@ -418,7 +448,7 @@ function App() {
                   <button
                     key={color}
                     onClick={() => setAccentColor(color)}
-                    className={`w-6 h-6 rounded-full border-2 ${
+                    className={`w-8 h-8 rounded-full border-2 ${
                       accentColor === color
                         ? "ring-2 ring-primary ring-offset-1"
                         : "border-gray-300"

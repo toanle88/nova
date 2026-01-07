@@ -47,7 +47,7 @@ function SortableSkillItem({
 
   const { updateSection } = useResumeStore();
 
-  const handleUpdate = (field: 'name' | 'level', value: any) => {
+  const handleUpdate = (field: 'name' | 'level', value: string | boolean | number) => {
     updateSection('skills', resumeData.skills.map((s) =>
       s.id === skill.id ? { ...s, [field]: value } : s
     ));
