@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${NOVA_APP_IMAGE}
+    ports:
+      - "5001:80"
+
