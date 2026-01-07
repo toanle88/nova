@@ -277,7 +277,7 @@ function App() {
             <h2 style={{ color: accentColor }} className={baseHeadingClass}>
               Skills
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-x-6">
               {skills.map((skill) => (
                 <div key={skill.id}>
                   <div className="flex justify-between mb-2">
@@ -351,7 +351,8 @@ function App() {
       {/* Right: Editor Sidebar */}
       <div className="w-1/2 overflow-y-auto p-6 print:hidden border-l border-base-300">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-primary">Resume Builder</h2>
+          <h2 className="text-2xl font-bold text-purple-700">RESUME</h2>
+
           <div className="flex gap-2">
             <button onClick={handleSave} className="btn btn-sm btn-primary">
               💾 Save
