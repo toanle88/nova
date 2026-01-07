@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Hide the right editor sidebar completely */
+  .editor-sidebar {
+    display: none !important;
+  }
+
+  /* Make the left preview take full width */
+  .preview-container {
+    width: 100% !important;
+    max-width: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  /* The actual resume paper */
+  .resume-paper {
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 40px 50px !important;
+    box-shadow: none !important;
+    background: white !important;
+    min-height: 297mm !important;
+    box-sizing: border-box;
+  }
+
+  /* Prevent sections from being forced to start on a new page */
+  section {
+    page-break-before: auto !important;
+    break-before: auto !important;
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+
+  /* Clean typography */
+  h1 { font-size: 32pt !important; margin-bottom: 12pt !important; }
+  h2 { font-size: 18pt !important; margin: 20pt 0 10pt 0 !important; page-break-after: avoid; }
+  h3 { font-size: 14pt !important; margin: 12pt 0 6pt 0 !important; }
+  p, li, span { font-size: 11pt !important; line-height: 1.6 !important; }
+
+  /* Preserve colors for badges and progress bars */
+  .badge, .progress {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Links - show URL after text */
+  a:after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+  }
+
+  /* Avoid breaking inside sections */
+  section { page-break-inside: avoid; }
+
+  /* Hide scrollbars */
+  * { overflow: visible !important; }
+}
+
+.template-classic { font-family: 'Inter', sans-serif; }
+.template-elegant { font-family: 'Playfair Display', serif; } /* for headings */
+.template-bold { font-family: 'Roboto', sans-serif; }
+.template-minimal { font-family: 'Inter', sans-serif; }
