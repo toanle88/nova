@@ -257,7 +257,7 @@ function App() {
                         </a>
 
                         {/* This icon (or short text) could be shown on print if you prefer */}
-                        <span className="hidden print:inline text-xs text-gray-400">
+                        <span className="hidden print:inline link text-primary">
                           {proj.link}
                         </span>
                       </span>
