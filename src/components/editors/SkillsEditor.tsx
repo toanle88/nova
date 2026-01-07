@@ -179,7 +179,7 @@ export default function SkillsEditor() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between sticky top-0 bg-base-100 py-4 border-b border-base-300 -mx-6 px-6 z-10">
+      <div className="flex items-center justify-between sticky top-0 bg-base-300 py-4 border-b border-base-300 -mx-6 px-6 z-10">
         <h3 className="text-xl font-bold">Skills</h3>
         <button onClick={handleAddNew} className="btn btn-primary btn-sm">
           + Add Skill

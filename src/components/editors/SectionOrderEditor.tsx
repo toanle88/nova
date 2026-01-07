@@ -140,7 +140,7 @@ export default function SectionOrderEditor() {
 
   return (
     <div className="space-y-6">
-      <div className="sticky top-0 bg-base-100 py-4 border-b border-base-300 -mx-6 px-6 z-10">
+      <div className="sticky top-0 bg-base-300 py-4 border-b border-base-300 -mx-6 px-6 z-10">
         <h3 className="text-xl font-bold">Section Order & Visibility</h3>
         <p className="text-sm text-base-content/60 mt-2">
           Drag to reorder sections. Toggle visibility as needed.

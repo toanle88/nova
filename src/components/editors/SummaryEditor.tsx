@@ -1,22 +1,25 @@
 // src/components/editors/SummaryEditor.tsx
-import { useResumeStore } from '../../store/resumeStore';
+import { useResumeStore } from "../../store/resumeStore";
 
 export default function SummaryEditor() {
   const { resumeData, updateSection } = useResumeStore();
   const { summary } = resumeData;
 
   const handleChange = (value: string) => {
-    updateSection('summary', value);
+    updateSection("summary", value);
   };
 
   return (
     <div className="space-y-6">
-      <h3 className="text-xl font-semibold">Professional Summary</h3>
+      <div className="flex items-center justify-between sticky top-0 bg-base-300 py-4 border-b border-base-300 -mx-6 px-6 z-10">
+        <h3 className="text-xl font-bold">Professional Summary</h3>
+      </div>
 
       <div className="form-control">
         <label className="label">
           <span className="label-text font-medium">
-            Write a concise summary of your professional experience, skills, and career goals.
+            Write a concise summary of your professional experience, skills, and
+            career goals.
           </span>
         </label>
         <textarea
@@ -42,7 +45,8 @@ export default function SummaryEditor() {
           ></path>
         </svg>
         <div>
-          <span className="font-medium">Tip:</span> Keep it 3–5 sentences. Focus on what you bring to employers.
+          <span className="font-medium">Tip:</span> Keep it 3–5 sentences. Focus
+          on what you bring to employers.
         </div>
       </div>
 

@@ -14,8 +14,9 @@ export default function HeadingEditor() {
 
   return (
     <div className="space-y-6">
-      <h3 className="text-xl font-semibold">Personal Information</h3>
-
+      <div className="flex items-center justify-between sticky top-0 bg-base-300 py-4 border-b border-base-300 -mx-6 px-6 z-10">
+        <h3 className="text-xl font-bold">Personal Information</h3>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="label">
