@@ -145,9 +145,6 @@ function App() {
       case "summary":
         return summary ? (
           <section key="summary" className="mb-6">
-            <div style={{ color: accentColor }} className={baseHeadingClass}>
-              Summary
-            </div>
             <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
               {summary}
             </p>
