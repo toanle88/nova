@@ -1,5 +1,5 @@
 {
-  "name": "Keystone Frontend Dev Container",
+  "name": "Resume Frontend Dev Container",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:24",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
