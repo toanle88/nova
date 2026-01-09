@@ -18,6 +18,8 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     verticalSpacing = 1.0,
   } = data;
 
+  const levelLabels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
+
   // All sizes in pt units, scaled by fontSize
   const styles = {
     headerName: {
@@ -259,7 +261,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
           <div key={skill.id} className={`space-y-[calc(4pt*var(--vs))]`}>
             <div className="flex justify-between" style={styles.smallText}>
               <div className="font-medium text-gray-800">{skill.name}</div>
-              <div className="text-gray-500">{skill.level}/5</div>
+              <div className="text-gray-500">{levelLabels[skill.level - 1]}</div>
             </div>
             <progress
               style={{ color: accentColor }}

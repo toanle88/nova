@@ -17,6 +17,7 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     fontSize = 1.0,
     verticalSpacing = 1.0,
   } = data;
+  const levelLabels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
 
   // All sizes in pt units, scaled by fontSize
   const styles = {
@@ -286,7 +287,7 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                 {skill.name}
               </span>
               <span style={styles.dateText} className="font-bold text-black">
-                {skill.level}/5
+                {levelLabels[skill.level - 1]}
               </span>
             </div>
             <progress
