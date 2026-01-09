@@ -36,11 +36,11 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
           <div>
             <a
               href={`https://${heading.linkedin}`}
-              className="link text-primary print:hidden"
+              className="link print:hidden"
             >
               {heading.linkedin}
             </a>
-            <span className="hidden print:inline link text-primary">
+            <span className="hidden print:inline link">
               {heading.linkedin}
             </span>
           </div>
@@ -49,11 +49,11 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
           <div>
             <a
               href={`https://${heading.github}`}
-              className="link text-primary print:hidden"
+              className="link print:hidden"
             >
               {heading.github}
             </a>
-            <span className="hidden print:inline link text-primary">
+            <span className="hidden print:inline link">
               {heading.github}
             </span>
           </div>
@@ -62,11 +62,11 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
           <div>
             <a
               href={`https://${heading.website}`}
-              className="link text-primary print:hidden"
+              className="link print:hidden"
             >
               {heading.website}
             </a>
-            <span className="hidden print:inline link text-primary">
+            <span className="hidden print:inline link">
               {heading.website}
             </span>
           </div>
@@ -96,7 +96,7 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   {exp.company} • {exp.location}
                 </p>
               </div>
-              <span className="text-gray-500 text-sm">
+              <span className="text-gray-500 text-sm whitespace-nowrap">
                 {exp.startDate} - {exp.current ? "Present" : exp.endDate}
               </span>
             </div>
@@ -127,7 +127,7 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   <p className="text-gray-500 text-sm">GPA: {edu.gpa}</p>
                 )}
               </div>
-              <span className="text-gray-500 text-sm">
+              <span className="text-gray-500 text-sm whitespace-nowrap">
                 {edu.startDate} - {edu.current ? "Present" : edu.endDate}
               </span>
             </div>
@@ -164,7 +164,7 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   ))}
                 </div>
               </div>
-              <span className="text-gray-500 text-sm">
+              <span className="text-gray-500 text-sm whitespace-nowrap">
                 {proj.startDate} - {proj.current ? "Present" : proj.endDate}
               </span>
             </div>
@@ -174,7 +174,7 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
               ))}
             </ul>
             {proj.link && (
-              <a href={proj.link} className="link text-primary mt-2 block">
+              <a href={proj.link} className="link mt-2 block">
                 View Project
               </a>
             )}

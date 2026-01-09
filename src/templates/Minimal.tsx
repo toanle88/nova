@@ -122,7 +122,7 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   {exp.location && ` • ${exp.location}`}
                 </p>
               </div>
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-gray-500 whitespace-nowrap">
                 {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
               </span>
             </div>
@@ -155,7 +155,7 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   {edu.gpa && ` • GPA: ${edu.gpa}`}
                 </p>
               </div>
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-gray-500 whitespace-nowrap">
                 {edu.startDate} – {edu.current ? 'Present' : edu.endDate}
               </span>
             </div>
@@ -211,7 +211,7 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   </a>
                 )}
               </div>
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-gray-500 whitespace-nowrap">
                 {proj.startDate} – {proj.current ? 'Present' : proj.endDate}
               </span>
             </div>

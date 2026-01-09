@@ -129,7 +129,7 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   {exp.location && ` • ${exp.location}`}
                 </p>
               </div>
-              <span className="text-lg font-medium text-black">
+              <span className="text-lg font-medium text-black whitespace-nowrap">
                 {exp.startDate} – {exp.current ? "Present" : exp.endDate}
               </span>
             </div>
@@ -161,7 +161,7 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   {edu.gpa && ` • GPA: ${edu.gpa}`}
                 </p>
               </div>
-              <span className="text-lg font-medium text-black">
+              <span className="text-lg font-medium text-black whitespace-nowrap">
                 {edu.startDate} – {edu.current ? "Present" : edu.endDate}
               </span>
             </div>
@@ -216,7 +216,7 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   </a>
                 )}
               </div>
-              <span className="text-lg font-medium text-black">
+              <span className="text-lg font-medium text-black whitespace-nowrap">
                 {proj.startDate} – {proj.current ? "Present" : proj.endDate}
               </span>
             </div>
@@ -250,13 +250,7 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
             </div>
             <progress
               className="progress progress-primary h-4"
-              style={
-                {
-                  backgroundColor: "#e5e7eb",
-                  "--value": skill.level * 20,
-                  "--max": 100,
-                } as React.CSSProperties
-              }
+              style={{ color: accentColor }}
               value={skill.level * 20}
               max="100"
             />

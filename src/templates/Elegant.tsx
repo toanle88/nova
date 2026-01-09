@@ -37,7 +37,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
         {heading.linkedin && (
           <a
             href={`https://${heading.linkedin}`}
-            className="link text-primary print:hidden"
+            className="link print:hidden"
           >
             {heading.linkedin}
           </a>
@@ -48,7 +48,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
         {heading.github && (
           <a
             href={`https://${heading.github}`}
-            className="link text-primary print:hidden"
+            className="link print:hidden"
           >
             {heading.github}
           </a>
@@ -59,7 +59,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
         {heading.website && (
           <a
             href={`https://${heading.website}`}
-            className="link text-primary print:hidden"
+            className="link print:hidden"
           >
             {heading.website}
           </a>
@@ -95,7 +95,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   {exp.location && ` • ${exp.location}`}
                 </p>
               </div>
-              <span className="text-gray-500 text-sm">
+              <span className="text-gray-500 text-sm whitespace-nowrap">
                 {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
               </span>
             </div>
@@ -126,7 +126,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   {edu.gpa && ` • GPA: ${edu.gpa}`}
                 </p>
               </div>
-              <span className="text-gray-500 text-sm">
+              <span className="text-gray-500 text-sm whitespace-nowrap">
                 {edu.startDate} – {edu.current ? 'Present' : edu.endDate}
               </span>
             </div>
@@ -160,7 +160,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                     {proj.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="badge badge-primary badge-lg"
+                        className="badge badge-lg text-white"
                         style={{ backgroundColor: accentColor }}
                       >
                         {tech}
@@ -173,13 +173,13 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                     href={proj.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link text-primary mt-3 inline-block"
+                    className="link mt-3 inline-block"
                   >
                     View Project →
                   </a>
                 )}
               </div>
-              <span className="text-gray-500 text-sm">
+              <span className="text-gray-500 text-sm whitespace-nowrap">
                 {proj.startDate} – {proj.current ? 'Present' : proj.endDate}
               </span>
             </div>
@@ -208,7 +208,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
             </div>
             <progress
               className="progress progress-primary"
-              style={{ '--value': skill.level * 20, '--max': 100 } as React.CSSProperties}
+              style={{ color: accentColor }}
               value={skill.level * 20}
               max="100"
             />

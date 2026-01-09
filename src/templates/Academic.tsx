@@ -186,7 +186,7 @@ const AcademicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
           {projects.map((proj) => (
             <div key={proj.id}>
               <h3 className="text-xl font-semibold text-gray-900">{proj.name}</h3>
-              <p className="text-gray-700 mt-2 italic">
+              <p className="text-gray-700 mt-2 italic whitespace-nowrap">
                 {proj.startDate} – {proj.current ? 'Present' : proj.endDate}
               </p>
               {proj.description && <p className="text-gray-700 mt-3">{proj.description}</p>}

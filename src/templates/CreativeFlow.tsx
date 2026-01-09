@@ -133,7 +133,7 @@ const CreativeFlowTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   <h3 className="text-xl font-semibold text-gray-900">
                     {exp.position}
                   </h3>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-gray-500 whitespace-nowrap">
                     {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
                   </span>
                 </div>
@@ -187,7 +187,7 @@ const CreativeFlowTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                   <h3 className="text-xl font-semibold text-gray-900">
                     {edu.school}
                   </h3>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-sm text-gray-500 whitespace-nowrap">
                     {edu.startDate} – {edu.current ? 'Present' : edu.endDate}
                   </span>
                 </div>

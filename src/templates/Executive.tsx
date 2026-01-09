@@ -162,7 +162,7 @@ const ExecutiveTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                     {edu.gpa && ` • GPA: ${edu.gpa}`}
                   </p>
                 </div>
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-gray-500 whitespace-nowrap">
                   {edu.startDate} – {edu.current ? 'Present' : edu.endDate}
                 </span>
               </div>

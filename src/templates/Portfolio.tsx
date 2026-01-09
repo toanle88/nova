@@ -200,7 +200,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                 </ul>
               )}
 
-              <p className="text-lg text-gray-500 mt-16">
+              <p className="text-lg text-gray-500 mt-16 whitespace-nowrap">
                 {proj.startDate} – {proj.current ? "Present" : proj.endDate}
               </p>
             </article>
@@ -262,7 +262,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
               <p className="text-2xl italic text-gray-700 mt-3">
                 {exp.company} • {exp.location}
               </p>
-              <p className="text-xl text-gray-500 mt-2">
+              <p className="text-xl text-gray-500 mt-2 whitespace-nowrap">
                 {exp.startDate} – {exp.current ? "Present" : exp.endDate}
               </p>
               <ul className="mt-10 space-y-5 text-xl text-gray-700 max-w-3xl mx-auto">
@@ -305,7 +305,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                 {edu.degree} in {edu.field}
                 {edu.gpa && ` • GPA: ${edu.gpa}`}
               </p>
-              <p className="text-xl text-gray-500 mt-3">
+              <p className="text-xl text-gray-500 mt-3 whitespace-nowrap">
                 {edu.startDate} – {edu.current ? "Present" : edu.endDate}
               </p>
             </div>
