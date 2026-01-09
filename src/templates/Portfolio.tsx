@@ -71,7 +71,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   `;
 
   const renderHeading = () => (
-    <header key="heading" className={`text-center py-[calc(80pt*var(--vs))] bg-gradient-to-b from-gray-50 to-white`}>
+    <header key="heading" className={`text-center py-[calc(80pt*var(--vs))] bg-linear-to-b from-gray-50 to-white`}>
       <div style={styles.headerName} className="font-bold tracking-tight">
         {heading.name || "Your Name"}
       </div>
@@ -213,7 +213,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
       <div style={styles.sectionHeading} className="font-bold text-center mb-[calc(64pt*var(--vs))]">
         Skills & Tools
       </div>
-      <div className={`grid grid-cols-2 gap-[calc(48pt*var(--vs))] max-w-5xl mx-auto px-8`}>
+      <div className={`grid grid-cols-1 gap-[calc(48pt*var(--vs))] max-w-5xl mx-auto px-8`}>
         {skills.map((skill) => (
           <div key={skill.id} className="text-center">
             <div style={styles.bodyText} className="font-semibold mb-[calc(24pt*var(--vs))] text-gray-800">

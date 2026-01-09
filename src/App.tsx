@@ -105,7 +105,9 @@ function App() {
       <div className="w-full md:w-1/2 overflow-y-auto p-6 print:hidden border-l border-base-300">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
-          <div className="text-2xl font-bold text-primary">Nova Resume</div>
+          <a href="/">
+            <div className="text-2xl font-bold text-purple-700">RESUME</div>
+          </a>
           <div className="flex gap-2">
             <button onClick={handleSave} className="btn btn-sm btn-primary">
               💾 Save
@@ -257,7 +259,7 @@ function App() {
 
         {/* Editor Area */}
         <div className="divider opacity-50">Editor</div>
-        <div className="card bg-base-200 p-6 shadow-inner min-h-[400px]">
+        <div className="card bg-base-200 p-6 shadow-inner min-h-100">
           {activeSection === "heading" && <HeadingEditor />}
           {activeSection === "summary" && <SummaryEditor />}
           {activeSection === "experience" && <ExperienceEditor />}
