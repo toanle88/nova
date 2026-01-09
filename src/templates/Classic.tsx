@@ -1,11 +1,23 @@
 // src/templates/Classic.tsx
-import React, { type JSX } from 'react';
-import type { ResumeData } from '../types/resume';
+import React, { type JSX } from "react";
+import type { ResumeData } from "../types/resume";
 
 const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
-  const { heading, summary, experience, education, projects, skills, customSections, sectionOrder, hiddenSections, accentColor } = data;
+  const {
+    heading,
+    summary,
+    experience,
+    education,
+    projects,
+    skills,
+    customSections,
+    sectionOrder,
+    hiddenSections,
+    accentColor,
+  } = data;
 
-  const sectionHeadingClass = 'text-2xl font-bold border-b-1 pb-3 mb-2 tracking-wide';
+  const sectionHeadingClass =
+    "text-2xl font-bold border-b-1 pb-3 mb-2 tracking-wide";
 
   const renderHeading = () => (
     <header key="heading" className="text-center mb-6">
@@ -65,7 +77,9 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 
   const renderSummary = () => (
     <section key="summary" className="mb-6">
-      <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{summary}</p>
+      <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
+        {summary}
+      </p>
     </section>
   );
 
@@ -78,10 +92,12 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
             <div className="flex justify-between items-baseline">
               <div>
                 <h3 className="font-bold text-lg">{exp.position}</h3>
-                <p className="text-gray-600">{exp.company} • {exp.location}</p>
+                <p className="text-gray-600">
+                  {exp.company} • {exp.location}
+                </p>
               </div>
               <span className="text-gray-500 text-sm">
-                {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
+                {exp.startDate} - {exp.current ? "Present" : exp.endDate}
               </span>
             </div>
             <ul className="list-disc pl-6 mt-2 space-y-1 text-gray-700">
@@ -104,11 +120,15 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
             <div className="flex justify-between items-baseline">
               <div>
                 <h3 className="font-bold text-lg">{edu.school}</h3>
-                <p className="text-gray-600">{edu.degree} in {edu.field}</p>
-                {edu.gpa && <p className="text-gray-500 text-sm">GPA: {edu.gpa}</p>}
+                <p className="text-gray-600">
+                  {edu.degree} in {edu.field}
+                </p>
+                {edu.gpa && (
+                  <p className="text-gray-500 text-sm">GPA: {edu.gpa}</p>
+                )}
               </div>
               <span className="text-gray-500 text-sm">
-                {edu.startDate} - {edu.current ? 'Present' : edu.endDate}
+                {edu.startDate} - {edu.current ? "Present" : edu.endDate}
               </span>
             </div>
             <ul className="list-disc pl-6 mt-2 space-y-1 text-gray-700">
@@ -134,12 +154,18 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                 <p className="text-gray-600">{proj.description}</p>
                 <div className="flex flex-wrap gap-2 mt-1">
                   {proj.technologies.map((tech, i) => (
-                    <span key={i} className="badge badge-primary">{tech}</span>
+                    <span
+                      key={i}
+                      style={{ backgroundColor: accentColor }}
+                      className="badge text-white"
+                    >
+                      {tech}
+                    </span>
                   ))}
                 </div>
               </div>
               <span className="text-gray-500 text-sm">
-                {proj.startDate} - {proj.current ? 'Present' : proj.endDate}
+                {proj.startDate} - {proj.current ? "Present" : proj.endDate}
               </span>
             </div>
             <ul className="list-disc pl-6 mt-2 space-y-1 text-gray-700">
@@ -148,7 +174,9 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
               ))}
             </ul>
             {proj.link && (
-              <a href={proj.link} className="link text-primary mt-2 block">View Project</a>
+              <a href={proj.link} className="link text-primary mt-2 block">
+                View Project
+              </a>
             )}
           </div>
         ))}
@@ -167,6 +195,7 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
               <span className="text-gray-500">{skill.level}/5</span>
             </div>
             <progress
+              style={{ color: accentColor }}
               className="progress progress-primary w-full"
               value={skill.level * 20}
               max="100"
