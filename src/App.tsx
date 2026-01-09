@@ -93,7 +93,9 @@ function App() {
       <div className="w-full md:w-1/2 overflow-y-auto bg-gray-50 print:w-full print:bg-white print:border-none">
         <div
           className={`resume-paper bg-white shadow-xl mx-auto max-w-4xl my-8 print:my-0 print:shadow-none print:max-w-none p-10 print:p-12 template-${template}`}
-          style={{ "--primary": accentColor } as React.CSSProperties}
+          style={
+            { "--primary": accentColor, width: "210mm" } as React.CSSProperties
+          }
         >
           <TemplateComponent {...templateProps} />
         </div>
