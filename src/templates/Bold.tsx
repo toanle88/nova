@@ -279,23 +279,23 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
       <div className={sectionHeadingClass} style={styles.sectionHeading}>
         Skills
       </div>
-      <div className={`grid grid-cols-1 md:grid-cols-2 gap-[calc(24pt*var(--vs))]`}>
+      <div className={`grid grid-cols-2 gap-[calc(24pt*var(--vs))]`}>
         {skills.map((skill) => (
           <div key={skill.id} className={`space-y-[calc(8pt*var(--vs))]`}>
             <div className="flex justify-between items-center">
               <span style={styles.subsectionHeading} className="font-bold text-black">
                 {skill.name}
               </span>
-              <span style={styles.dateText} className="font-bold text-black">
+              {skill.level ? <span style={styles.dateText} className="font-bold text-black">
                 {levelLabels[skill.level - 1]}
-              </span>
+              </span> : null}
             </div>
-            <progress
+            {skill.level ? <progress
               style={{ color: accentColor }}
               className="progress progress-primary w-full h-5"
               value={skill.level * 20}
               max="100"
-            />
+            /> : null}
           </div>
         ))}
       </div>

@@ -275,7 +275,7 @@ const CompactModernTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
       <div style={styles.sectionHeading} className="font-bold text-center mb-[calc(24pt*var(--vs))]">
         Skills
       </div>
-      <div className={`${cardClass} grid grid-cols-2 md:grid-cols-3 gap-[calc(24pt*var(--vs))]`}>
+      <div className={`${cardClass} grid grid-cols-3  gap-[calc(24pt*var(--vs))]`}>
         {skills.map((skill) => (
           <div key={skill.id} className="text-center">
             <div style={styles.bodyText} className="font-medium text-gray-800 mb-[calc(12pt*var(--vs))]">
@@ -283,9 +283,9 @@ const CompactModernTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
             </div>
             <div style={styles.starRating} className="flex justify-center">
               {Array.from({ length: 5 }, (_, i) => (
-                <span key={i} className="mx-0.5">
+                skill.level ? <span key={i} className="mx-0.5">
                   {i < skill.level ? '★' : '☆'}
-                </span>
+                </span> : null
               ))}
             </div>
           </div>

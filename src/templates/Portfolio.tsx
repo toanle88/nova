@@ -213,7 +213,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
       <div style={styles.sectionHeading} className="font-bold text-center mb-[calc(64pt*var(--vs))]">
         Skills & Tools
       </div>
-      <div className={`grid grid-cols-2 md:grid-cols-4 gap-[calc(48pt*var(--vs))] max-w-5xl mx-auto px-8`}>
+      <div className={`grid grid-cols-2 gap-[calc(48pt*var(--vs))] max-w-5xl mx-auto px-8`}>
         {skills.map((skill) => (
           <div key={skill.id} className="text-center">
             <div style={styles.bodyText} className="font-semibold mb-[calc(24pt*var(--vs))] text-gray-800">
@@ -221,9 +221,9 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
             </div>
             <div style={styles.starRating} className="flex justify-center">
               {Array.from({ length: 5 }, (_, i) => (
-                <span key={i} className="mx-1">
+                skill.level ? <span key={i} className="mx-1">
                   {i < skill.level ? "★" : "☆"}
-                </span>
+                </span> : null
               ))}
             </div>
           </div>
@@ -294,7 +294,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
           <div style={styles.sectionHeading} className="font-bold text-center mb-[calc(64pt*var(--vs))]">
             {section.title}
           </div>
-          <div className={`grid grid-cols-1 md:grid-cols-2 gap-[calc(48pt*var(--vs))] max-w-5xl mx-auto`}>
+          <div className={`grid grid-cols-1 gap-[calc(48pt*var(--vs))] max-w-5xl mx-auto`}>
             {section.items.map((item, i) => (
               <div
                 key={i}

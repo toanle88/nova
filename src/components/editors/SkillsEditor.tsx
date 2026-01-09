@@ -45,17 +45,27 @@ function SortableSkillItem({
     transition,
   };
 
-  const { updateSection } = useResumeStore();
+  const { updateSection, resumeData } = useResumeStore();
 
-  const handleUpdate = (field: 'name' | 'level', value: string | boolean | number) => {
+  const handleUpdate = (field: 'name' | 'level', value: string | number | undefined) => {
     updateSection('skills', resumeData.skills.map((s) =>
       s.id === skill.id ? { ...s, [field]: value } : s
     ));
   };
 
-  const { resumeData } = useResumeStore();
+  const levelLabels = ['No Level', 'Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
 
-  const levelLabels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
+  // Current level value: treat undefined or 0 as "no level" → index 0
+  const currentLevelIndex = skill.level == null || skill.level === 0 ? 0 : skill.level;
+
+  const toggleLevel = (lvl: number) => {
+    // If clicking the currently selected level → turn it off (set to undefined)
+    if (skill.level === lvl) {
+      handleUpdate('level', undefined);
+    } else {
+      handleUpdate('level', lvl);
+    }
+  };
 
   return (
     <div
@@ -88,18 +98,20 @@ function SortableSkillItem({
       <div className="flex items-center gap-3">
         <span className="text-sm text-base-content/60 hidden sm:block">Level:</span>
         <div className="flex gap-1">
-          {[1, 2, 3, 4, 5].map((lvl) => (
+          {[0, 1, 2, 3, 4, 5].map((lvl) => (
             <button
               key={lvl}
-              onClick={() => handleUpdate('level', lvl)}
-              className={`w-8 h-8 rounded-full transition-all ${
-                skill.level >= lvl
-                  ? 'bg-primary text-primary-content'
+              onClick={() => toggleLevel(lvl)}
+              className={`w-8 h-8 rounded-full transition-all flex items-center justify-center text-sm font-medium ${
+                currentLevelIndex === lvl
+                  ? lvl === 0
+                    ? 'bg-base-300 ring-2 ring-base-content/30 text-base-content/60'
+                    : 'bg-primary text-primary-content'
                   : 'bg-base-300 hover:bg-base-100'
               }`}
-              title={levelLabels[lvl - 1]}
+              title={levelLabels[lvl]}
             >
-              {lvl}
+              {lvl === 0 ? '−' : lvl}
             </button>
           ))}
         </div>
@@ -149,7 +161,7 @@ export default function SkillsEditor() {
     const newSkill: SkillItem = {
       id: uuidv4(),
       name: '',
-      level: 3,
+      level: undefined, // Start with no level
     };
     updateSection('skills', [...skills, newSkill]);
   };
@@ -244,7 +256,8 @@ export default function SkillsEditor() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
         <div>
-          <span className="font-medium">Tip:</span> Click the numbered circles to set proficiency level (1 = Beginner → 5 = Expert).
+          <span className="font-medium">Tip:</span> Click the buttons to set proficiency level.
+          The "−" button means <strong>No Level</strong>. Click a selected level again to remove it.
           Drag using the ☰ handle to reorder.
         </div>
       </div>

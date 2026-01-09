@@ -256,19 +256,19 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
       <div className={sectionHeadingClass} style={styles.sectionHeading}>
         Skills
       </div>
-      <div className={`grid grid-cols-1 md:grid-cols-2 gap-[calc(16pt*var(--vs))]`}>
+      <div className={`grid grid-cols-2 gap-[calc(16pt*var(--vs))]`}>
         {skills.map((skill) => (
           <div key={skill.id} className={`space-y-[calc(4pt*var(--vs))]`}>
             <div className="flex justify-between" style={styles.smallText}>
               <div className="font-medium text-gray-800">{skill.name}</div>
-              <div className="text-gray-500">{levelLabels[skill.level - 1]}</div>
+              {skill.level ? <div className="text-gray-500">{levelLabels[skill.level - 1]}</div> : null}
             </div>
-            <progress
+            {skill.level ? <progress
               style={{ color: accentColor }}
               className="progress progress-primary w-full"
               value={skill.level * 20}
               max="100"
-            />
+            /> : null}
           </div>
         ))}
       </div>

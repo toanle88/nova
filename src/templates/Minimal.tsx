@@ -269,7 +269,7 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
       <div className={sectionHeadingClass} style={styles.sectionHeading}>
         Skills
       </div>
-      <div className={`grid grid-cols-2 md:grid-cols-3 gap-x-[calc(16pt*var(--vs))] gap-y-[calc(12pt*var(--vs))]`}>
+      <div className={`grid grid-cols-3 gap-x-[calc(16pt*var(--vs))] gap-y-[calc(12pt*var(--vs))]`}>
         {skills.map((skill) => (
           <div key={skill.id} className="flex items-center justify-between">
             <span style={styles.bodyText} className="font-medium text-gray-800">
@@ -277,9 +277,9 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
             </span>
             <div style={styles.starRating} className="flex">
               {Array.from({ length: 5 }, (_, i) => (
-                <span key={i} className="mx-0.5">
+                skill.level ? <span key={i} className="mx-0.5">
                   {i < skill.level ? '★' : '☆'}
-                </span>
+                </span> : null
               ))}
             </div>
           </div>

@@ -292,7 +292,7 @@ const CreativeFlowTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
       <div style={styles.sectionHeading} className="font-bold text-center mb-[calc(48pt*var(--vs))]">
         Skills
       </div>
-      <div className={`grid grid-cols-2 md:grid-cols-3 gap-[calc(32pt*var(--vs))] max-w-4xl mx-auto`}>
+      <div className={`grid grid-cols-3  gap-[calc(32pt*var(--vs))] max-w-4xl mx-auto`}>
         {skills.map((skill) => (
           <div key={skill.id} className="text-center">
             <div style={styles.bodyText} className="font-medium text-gray-800 mb-[calc(12pt*var(--vs))]">
@@ -300,9 +300,9 @@ const CreativeFlowTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
             </div>
             <div style={styles.starRating} className="flex justify-center">
               {Array.from({ length: 5 }, (_, i) => (
-                <span key={i} className="mx-0.5">
+                skill.level ? <span key={i} className="mx-0.5">
                   {i < skill.level ? '★' : '☆'}
-                </span>
+                </span> : null
               ))}
             </div>
           </div>

@@ -29,7 +29,7 @@ export interface ResumeData {
 export interface SkillItem {
   id: string;
   name: string;
-  level: number; // 1-5 (1 = Beginner, 5 = Expert)
+  level?: number; // 1-5 (1 = Beginner, 5 = Expert)
   category?: string; // Optional: e.g., "Frontend", "Backend", "Tools"
 }
 
