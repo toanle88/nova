@@ -1,9 +1,7 @@
 // src/store/resumeStore.ts
 import { create } from "zustand";
 import { defaultResumeData } from "../data/defaultResume";
-import type { ResumeData } from "../types/resume";
-
-type Template = "classic" | "elegant" | "bold" | "minimal";
+import type { ResumeData, Template } from "../types/resume";
 
 interface ResumeStore {
   resumeData: ResumeData;

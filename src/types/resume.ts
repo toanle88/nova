@@ -1,5 +1,9 @@
+export type Template = "classic" | "elegant" | "bold" | "minimal" | "executive" | "creativeFlow" | "compactModern" | "academic" | "portfolio";
+
+
 export interface ResumeData {
-  template: "classic" | "elegant" | "bold" | "minimal"; // Add this
+  template: "classic" | "elegant" | "bold" | "minimal" | "executive" | "creativeFlow" | "compactModern" | "academic" | "portfolio";
+  
   accentColor: string; // Add this
   heading: {
     name: string;
