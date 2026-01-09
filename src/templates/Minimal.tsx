@@ -14,82 +14,109 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     sectionOrder,
     hiddenSections,
     accentColor,
+    fontSize = 1.0,
+    verticalSpacing = 1.0,
   } = data;
 
-  // Light, subtle section heading with primary color accent
+  // All sizes in pt units, scaled by fontSize
+  const styles = {
+    headerName: {
+      fontSize: `${42 * fontSize}pt`,
+      color: accentColor,
+    },
+    headerTitle: {
+      fontSize: `${20 * fontSize}pt`,
+    },
+    contactInfo: {
+      fontSize: `${11 * fontSize}pt`,
+    },
+    sectionHeading: {
+      fontSize: `${20 * fontSize}pt`,
+      color: accentColor,
+    },
+    subsectionHeading: {
+      fontSize: `${18 * fontSize}pt`,
+    },
+    bodyText: {
+      fontSize: `${12 * fontSize}pt`,
+    },
+    smallText: {
+      fontSize: `${10 * fontSize}pt`,
+    },
+    techBadge: {
+      fontSize: `${10 * fontSize}pt`,
+    },
+    starRating: {
+      fontSize: `${16 * fontSize}pt`,
+      color: accentColor,
+    },
+  };
+
   const sectionHeadingClass =
-    'text-xl font-bold border-b border-gray-200 pb-2 mb-6 tracking-wide';
+    "font-bold border-b border-gray-200 pb-[calc(8pt*var(--vs))] mb-[calc(20pt*var(--vs))] tracking-wide";
+
+  // Strong print fix: forces Chrome to respect fontSize scaling
+  const printStyles = `
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 1cm;
+      }
+      body {
+        zoom: ${fontSize * 100}%;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  `;
 
   const renderHeading = () => (
-    <header className="text-center mb-10">
-      <h1
-        style={{ color: accentColor }}
-        className="text-4xl font-bold tracking-tight"
-      >
+    <header key="heading" className={`text-center mb-[calc(36pt*var(--vs))]`}>
+      <div style={styles.headerName} className="font-bold tracking-tight">
         {heading.name || 'Your Name'}
-      </h1>
-      <p className="mt-3 text-lg text-gray-600">
+      </div>
+      <div style={styles.headerTitle} className="mt-[calc(12pt*var(--vs))] text-gray-600">
         {heading.title || 'Professional Title'}
-      </p>
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 mt-5 text-sm text-gray-600">
-        {heading.email && <span>{heading.email}</span>}
-        {heading.phone && <span>{heading.phone}</span>}
-        {heading.location && <span>{heading.location}</span>}
-        {/* LinkedIn */}
+      </div>
+      <div
+        style={styles.contactInfo}
+        className={`flex flex-wrap justify-center gap-x-6 gap-y-[calc(6pt*var(--vs))] mt-[calc(16pt*var(--vs))] text-gray-600`}
+      >
+        {heading.email && <div>{heading.email}</div>}
+        {heading.phone && <div>{heading.phone}</div>}
+        {heading.location && <div>{heading.location}</div>}
         {heading.linkedin && (
           <div>
-            <a
-              href={`https://${heading.linkedin}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link print:hidden"
-              style={{ color: accentColor }}
-            >
+            <a href={`https://${heading.linkedin}`} className="link print:hidden" style={{ color: accentColor }}>
               {heading.linkedin}
             </a>
-            <span className="hidden print:inline" style={{ color: accentColor }}>
+            <div className="hidden print:inline" style={{ color: accentColor }}>
               {heading.linkedin}
-            </span>
+            </div>
           </div>
         )}
-
-        {/* GitHub */}
         {heading.github && (
           <div>
-            <a
-              href={`https://${heading.github}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link print:hidden"
-              style={{ color: accentColor }}
-            >
+            <a href={`https://${heading.github}`} className="link print:hidden" style={{ color: accentColor }}>
               {heading.github}
             </a>
-            <span className="hidden print:inline" style={{ color: accentColor }}>
+            <div className="hidden print:inline" style={{ color: accentColor }}>
               {heading.github}
-            </span>
+            </div>
           </div>
         )}
-
-        {/* Website */}
         {heading.website && (
           <div>
             <a
-              href={
-                heading.website.startsWith('http')
-                  ? heading.website
-                  : `https://${heading.website}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
+              href={heading.website.startsWith('http') ? heading.website : `https://${heading.website}`}
               className="link print:hidden"
               style={{ color: accentColor }}
             >
               {heading.website}
             </a>
-            <span className="hidden print:inline" style={{ color: accentColor }}>
+            <div className="hidden print:inline" style={{ color: accentColor }}>
               {heading.website}
-            </span>
+            </div>
           </div>
         )}
       </div>
@@ -97,38 +124,40 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderSummary = () => (
-    <section className="mb-8">
-      <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
+    <section key="summary" className={`mb-[calc(28pt*var(--vs))]`}>
+      <div style={styles.bodyText} className="text-gray-700 leading-relaxed whitespace-pre-wrap">
         {summary}
-      </p>
+      </div>
     </section>
   );
 
   const renderExperience = () => (
-    <section className="mb-8">
-      <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
+    <section key="experience" className={`mb-[calc(28pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
         Experience
-      </h2>
-      <div className="space-y-7">
+      </div>
+      <div className={`space-y-[calc(20pt*var(--vs))]`}>
         {experience.map((exp) => (
           <div key={exp.id}>
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="font-semibold text-lg text-gray-900">
+                <div style={styles.subsectionHeading} className="font-semibold text-gray-900">
                   {exp.position}
-                </h3>
-                <p className="text-gray-600 mt-1">
+                </div>
+                <div style={styles.bodyText} className="text-gray-600 mt-[calc(4pt*var(--vs))]">
                   {exp.company}
                   {exp.location && ` • ${exp.location}`}
-                </p>
+                </div>
               </div>
-              <span className="text-sm text-gray-500 whitespace-nowrap">
+              <div style={styles.smallText} className="text-gray-500 whitespace-nowrap">
                 {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
-              </span>
+              </div>
             </div>
-            <ul className="list-disc pl-5 mt-3 space-y-1 text-gray-700">
+            <ul className={`list-disc pl-5 mt-[calc(8pt*var(--vs))] space-y-[calc(4pt*var(--vs))] text-gray-700`}>
               {exp.description.map((bullet, i) => (
-                <li key={i}>{bullet}</li>
+                <li key={i} style={styles.bodyText}>
+                  {bullet}
+                </li>
               ))}
             </ul>
           </div>
@@ -138,31 +167,33 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderEducation = () => (
-    <section className="mb-8">
-      <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
+    <section key="education" className={`mb-[calc(28pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
         Education
-      </h2>
-      <div className="space-y-7">
+      </div>
+      <div className={`space-y-[calc(20pt*var(--vs))]`}>
         {education.map((edu) => (
           <div key={edu.id}>
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="font-semibold text-lg text-gray-900">
+                <div style={styles.subsectionHeading} className="font-semibold text-gray-900">
                   {edu.school}
-                </h3>
-                <p className="text-gray-600 mt-1">
+                </div>
+                <div style={styles.bodyText} className="text-gray-600 mt-[calc(4pt*var(--vs))]">
                   {edu.degree} in {edu.field}
                   {edu.gpa && ` • GPA: ${edu.gpa}`}
-                </p>
+                </div>
               </div>
-              <span className="text-sm text-gray-500 whitespace-nowrap">
+              <div style={styles.smallText} className="text-gray-500 whitespace-nowrap">
                 {edu.startDate} – {edu.current ? 'Present' : edu.endDate}
-              </span>
+              </div>
             </div>
             {edu.description.length > 0 && (
-              <ul className="list-disc pl-5 mt-3 space-y-1 text-gray-700">
+              <ul className={`list-disc pl-5 mt-[calc(8pt*var(--vs))] space-y-[calc(4pt*var(--vs))] text-gray-700`}>
                 {edu.description.map((bullet, i) => (
-                  <li key={i}>{bullet}</li>
+                  <li key={i} style={styles.bodyText}>
+                    {bullet}
+                  </li>
                 ))}
               </ul>
             )}
@@ -173,26 +204,31 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderProjects = () => (
-    <section className="mb-8">
-      <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
+    <section key="projects" className={`mb-[calc(28pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
         Projects
-      </h2>
-      <div className="space-y-7">
+      </div>
+      <div className={`space-y-[calc(20pt*var(--vs))]`}>
         {projects.map((proj) => (
           <div key={proj.id}>
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="font-semibold text-lg text-gray-900">
+                <div style={styles.subsectionHeading} className="font-semibold text-gray-900">
                   {proj.name}
-                </h3>
-                <p className="text-gray-700 mt-1">{proj.description}</p>
+                </div>
+                <div style={styles.bodyText} className="text-gray-700 mt-[calc(4pt*var(--vs))]">
+                  {proj.description}
+                </div>
                 {proj.technologies.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-3">
+                  <div className={`flex flex-wrap gap-2 mt-[calc(8pt*var(--vs))]`}>
                     {proj.technologies.map((tech, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 text-xs font-medium rounded-full text-white"
-                        style={{ backgroundColor: accentColor }}
+                        style={{
+                          backgroundColor: accentColor,
+                          fontSize: styles.techBadge.fontSize,
+                        }}
+                        className="px-3 py-1 rounded-full text-white text-xs font-medium"
                       >
                         {tech}
                       </span>
@@ -202,23 +238,23 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                 {proj.link && (
                   <a
                     href={proj.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-block text-sm font-medium"
-                    style={{ color: accentColor }}
+                    style={{ color: accentColor, ...styles.bodyText }}
+                    className="mt-[calc(8pt*var(--vs))] inline-block font-medium"
                   >
                     View Project →
                   </a>
                 )}
               </div>
-              <span className="text-sm text-gray-500 whitespace-nowrap">
+              <div style={styles.smallText} className="text-gray-500 whitespace-nowrap">
                 {proj.startDate} – {proj.current ? 'Present' : proj.endDate}
-              </span>
+              </div>
             </div>
             {proj.highlights.length > 0 && (
-              <ul className="list-disc pl-5 mt-3 space-y-1 text-gray-700">
+              <ul className={`list-disc pl-5 mt-[calc(8pt*var(--vs))] space-y-[calc(4pt*var(--vs))] text-gray-700`}>
                 {proj.highlights.map((highlight, i) => (
-                  <li key={i}>{highlight}</li>
+                  <li key={i} style={styles.bodyText}>
+                    {highlight}
+                  </li>
                 ))}
               </ul>
             )}
@@ -229,17 +265,21 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderSkills = () => (
-    <section className="mb-8">
-      <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
+    <section key="skills" className={`mb-[calc(28pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
         Skills
-      </h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+      </div>
+      <div className={`grid grid-cols-2 md:grid-cols-3 gap-x-[calc(16pt*var(--vs))] gap-y-[calc(12pt*var(--vs))]`}>
         {skills.map((skill) => (
           <div key={skill.id} className="flex items-center justify-between">
-            <span className="font-medium text-gray-800">{skill.name}</span>
-            <div className="flex text-lg" style={{ color: accentColor }}>
+            <span style={styles.bodyText} className="font-medium text-gray-800">
+              {skill.name}
+            </span>
+            <div style={styles.starRating} className="flex">
               {Array.from({ length: 5 }, (_, i) => (
-                <span key={i}>{i < skill.level ? '★' : '☆'}</span>
+                <span key={i} className="mx-0.5">
+                  {i < skill.level ? '★' : '☆'}
+                </span>
               ))}
             </div>
           </div>
@@ -249,20 +289,22 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderCustomSections = () => (
-    <>
+    <div key="customSections">
       {customSections.map((section) => (
-        <section key={section.id} className="mb-8">
-          <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
+        <section key={section.id} className={`mb-[calc(28pt*var(--vs))]`}>
+          <div className={sectionHeadingClass} style={styles.sectionHeading}>
             {section.title}
-          </h2>
-          <ul className="list-disc pl-5 space-y-1 text-gray-700">
+          </div>
+          <ul className={`list-disc pl-5 space-y-[calc(4pt*var(--vs))] text-gray-700`}>
             {section.items.map((item, i) => (
-              <li key={i}>{item}</li>
+              <li key={i} style={styles.bodyText}>
+                {item}
+              </li>
             ))}
           </ul>
         </section>
       ))}
-    </>
+    </div>
   );
 
   const sectionRenderers: Record<string, () => JSX.Element | null> = {
@@ -277,11 +319,14 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 
   return (
     <>
-      {sectionOrder.map((sectionId) => {
-        if (hiddenSections.includes(sectionId)) return null;
-        const renderer = sectionRenderers[sectionId];
-        return renderer ? renderer() : null;
-      })}
+      <style dangerouslySetInnerHTML={{ __html: printStyles }} />
+
+      <div style={{ "--vs": verticalSpacing } as React.CSSProperties}>
+        {sectionOrder.map((sectionId) => {
+          if (hiddenSections.includes(sectionId)) return null;
+          return sectionRenderers[sectionId]?.() ?? null;
+        })}
+      </div>
     </>
   );
 };

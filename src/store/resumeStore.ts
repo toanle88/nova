@@ -41,6 +41,9 @@ interface ResumeStore {
   updateSectionOrder: (order: string[]) => void;
   toggleSectionVisibility: (section: string) => void;
 
+  setFontSize: (size: number) => void;
+  setVerticalSpacing: (spacing: number) => void;
+
   // Reset
   reset: () => void;
 }
@@ -49,6 +52,16 @@ export const useResumeStore = create<ResumeStore>((set) => ({
   resumeData: defaultResumeData,
   template: "classic",
   accentColor: "#002E58", // Initialize with a default
+
+  setFontSize: (size) =>
+    set((state) => ({
+      resumeData: { ...state.resumeData, fontSize: size },
+    })),
+
+  setVerticalSpacing: (spacing) =>
+    set((state) => ({
+      resumeData: { ...state.resumeData, verticalSpacing: spacing },
+    })),
 
   updateSection: (section, value) =>
     set((state) => ({

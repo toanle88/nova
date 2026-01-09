@@ -14,289 +14,292 @@ const ExecutiveTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     sectionOrder,
     hiddenSections,
     accentColor,
+    fontSize = 1.0,
+    verticalSpacing = 1.0,
   } = data;
 
+  // All sizes in pt units, scaled by fontSize
+  const styles = {
+    headerName: {
+      fontSize: `${52 * fontSize}pt`,
+      color: accentColor,
+    },
+    headerTitle: {
+      fontSize: `${28 * fontSize}pt`,
+    },
+    contactInfo: {
+      fontSize: `${12 * fontSize}pt`,
+    },
+    sectionHeading: {
+      fontSize: `${26 * fontSize}pt`,
+      color: accentColor,
+    },
+    subsectionHeading: {
+      fontSize: `${22 * fontSize}pt`,
+    },
+    bodyText: {
+      fontSize: `${13 * fontSize}pt`,
+    },
+    smallText: {
+      fontSize: `${11 * fontSize}pt`,
+    },
+    techBadge: {
+      fontSize: `${11 * fontSize}pt`,
+    },
+  };
+
   const sectionHeadingClass =
-    'text-2xl font-bold mb-6 pb-2 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-16 after:bg-current';
+    "font-bold pb-[calc(12pt*var(--vs))] mb-[calc(24pt*var(--vs))] relative after:absolute after:bottom-0 after:left-0 after:h-1 after:w-20 after:bg-current";
+
+  // Strong print fix: forces Chrome to respect fontSize scaling
+  const printStyles = `
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 1cm;
+      }
+      body {
+        zoom: ${fontSize * 100}%;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  `;
 
   const renderHeading = () => (
-    <header className="text-center mb-12 border-b border-gray-200 pb-8">
-      <h1 className="text-5xl font-bold mb-3" style={{ color: accentColor }}>
+    <header key="heading" className={`text-center mb-[calc(48pt*var(--vs))] pb-[calc(32pt*var(--vs))] border-b border-gray-200`}>
+      <div style={styles.headerName} className="font-bold">
         {heading.name || 'Your Name'}
-      </h1>
-      <h2 className="text-2xl font-light text-gray-700 mb-6">
+      </div>
+      <div style={styles.headerTitle} className="mt-[calc(16pt*var(--vs))] font-light text-gray-700">
         {heading.title || 'Professional Title'}
-      </h2>
-      <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-gray-600">
-        {heading.email && <span>📧 {heading.email}</span>}
-        {heading.phone && <span>📞 {heading.phone}</span>}
-        {heading.location && <span>📍 {heading.location}</span>}
-
-        {/* LinkedIn */}
+      </div>
+      <div
+        style={styles.contactInfo}
+        className={`flex flex-wrap justify-center gap-x-8 gap-y-[calc(8pt*var(--vs))] mt-[calc(24pt*var(--vs))] text-gray-600`}
+      >
+        {heading.email && <div>{heading.email}</div>}
+        {heading.phone && <div>{heading.phone}</div>}
+        {heading.location && <div>{heading.location}</div>}
         {heading.linkedin && (
           <div>
-            <a
-              href={`https://${heading.linkedin}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link print:hidden"
-              style={{ color: accentColor }}
-            >
-              💼 {heading.linkedin}
-            </a>
-            <span className="hidden print:inline" style={{ color: accentColor }}>
+            <a href={`https://${heading.linkedin}`} className="link print:hidden" style={{ color: accentColor }}>
               {heading.linkedin}
-            </span>
+            </a>
+            <div className="hidden print:inline" style={{ color: accentColor }}>
+              {heading.linkedin}
+            </div>
           </div>
         )}
-
-        {/* GitHub */}
         {heading.github && (
           <div>
-            <a
-              href={`https://${heading.github}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link print:hidden"
-              style={{ color: accentColor }}
-            >
-              🐙 {heading.github}
-            </a>
-            <span className="hidden print:inline" style={{ color: accentColor }}>
+            <a href={`https://${heading.github}`} className="link print:hidden" style={{ color: accentColor }}>
               {heading.github}
-            </span>
+            </a>
+            <div className="hidden print:inline" style={{ color: accentColor }}>
+              {heading.github}
+            </div>
           </div>
         )}
-
-        {/* Website */}
         {heading.website && (
           <div>
             <a
-              href={
-                heading.website.startsWith('http')
-                  ? heading.website
-                  : `https://${heading.website}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
+              href={heading.website.startsWith('http') ? heading.website : `https://${heading.website}`}
               className="link print:hidden"
               style={{ color: accentColor }}
             >
-              🌐 {heading.website}
-            </a>
-            <span className="hidden print:inline" style={{ color: accentColor }}>
               {heading.website}
-            </span>
+            </a>
+            <div className="hidden print:inline" style={{ color: accentColor }}>
+              {heading.website}
+            </div>
           </div>
         )}
       </div>
     </header>
   );
 
-  const renderSummary = () => {
-    if (!summary) return null;
-    return (
-      <section className="mb-12">
-        <p className="text-lg leading-relaxed text-gray-700 whitespace-pre-wrap">
-          {summary}
-        </p>
-      </section>
-    );
-  };
+  const renderSummary = () => (
+    <section key="summary" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div style={styles.bodyText} className="leading-relaxed text-gray-700 whitespace-pre-wrap">
+        {summary}
+      </div>
+    </section>
+  );
 
-  const renderExperience = () => {
-    if (experience.length === 0) return null;
-    return (
-      <section className="mb-12">
-        <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
-          Professional Experience
-        </h2>
-        <div className="space-y-10">
-          {experience.map((exp) => (
-            <article key={exp.id} className="group">
-              <div className="flex justify-between items-start mb-4">
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-gray-900">
-                    {exp.position}
-                  </h3>
-                  <p className="text-gray-600">
-                    {exp.company} • {exp.location}
-                  </p>
+  const renderExperience = () => (
+    <section key="experience" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Professional Experience
+      </div>
+      <div className={`space-y-[calc(32pt*var(--vs))]`}>
+        {experience.map((exp) => (
+          <div key={exp.id}>
+            <div className="flex justify-between items-start mb-[calc(12pt*var(--vs))]">
+              <div>
+                <div style={styles.subsectionHeading} className="font-bold text-gray-900">
+                  {exp.position}
                 </div>
-                <span className="text-sm font-medium text-gray-500 ml-4 whitespace-nowrap">
-                  {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
-                </span>
-              </div>
-              <ul className="space-y-3 text-gray-700">
-                {exp.description.map((bullet, i) => (
-                  <li key={i} className="flex items-start">
-                    <span className="mr-3 mt-0.5" style={{ color: accentColor }}>
-                      →
-                    </span>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-    );
-  };
-
-  const renderEducation = () => {
-    if (education.length === 0) return null;
-    return (
-      <section className="mb-12">
-        <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
-          Education
-        </h2>
-        <div className="space-y-8">
-          {education.map((edu) => (
-            <div key={edu.id}>
-              <div className="flex justify-between mb-3">
-                <div>
-                  <h3 className="font-semibold text-lg">{edu.school}</h3>
-                  <p className="text-gray-600">
-                    {edu.degree} in {edu.field}
-                    {edu.gpa && ` • GPA: ${edu.gpa}`}
-                  </p>
+                <div style={styles.bodyText} className="text-gray-600 mt-[calc(4pt*var(--vs))]">
+                  {exp.company} • {exp.location}
                 </div>
-                <span className="text-sm text-gray-500 whitespace-nowrap">
-                  {edu.startDate} – {edu.current ? 'Present' : edu.endDate}
-                </span>
               </div>
-              {edu.description.length > 0 && (
-                <ul className="space-y-2 text-gray-700 pl-6">
-                  {edu.description.map((bullet, i) => (
-                    <li key={i}>{bullet}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-    );
-  };
-
-  const renderProjects = () => {
-    if (projects.length === 0) return null;
-    return (
-      <section className="mb-12">
-        <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
-          Key Projects
-        </h2>
-        <div className="space-y-8">
-          {projects.map((proj) => (
-            <div key={proj.id}>
-              <div className="flex justify-between mb-3">
-                <div className="flex-1">
-                  <h3 className="font-semibold text-lg">{proj.name}</h3>
-                  {proj.description && (
-                    <p className="text-gray-600 mt-1">{proj.description}</p>
-                  )}
-                  {proj.technologies.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      {proj.technologies.map((tech, i) => (
-                        <span
-                          key={i}
-                          className="px-3 py-1 text-xs rounded-full"
-                          style={{
-                            backgroundColor: `${accentColor}20`,
-                            color: accentColor,
-                            border: `1px solid ${accentColor}`,
-                          }}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  {proj.link && (
-                    <div className="mt-3">
-                      <a
-                        href={proj.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link print:hidden"
-                        style={{ color: accentColor }}
-                      >
-                        View Project →
-                      </a>
-                      <span className="hidden print:inline" style={{ color: accentColor }}>
-                        {proj.link}
-                      </span>
-                    </div>
-                  )}
-                </div>
-                <span className="text-sm text-gray-500 whitespace-nowrap">
-                  {proj.startDate} – {proj.current ? 'Present' : proj.endDate}
-                </span>
-              </div>
-              {proj.highlights.length > 0 && (
-                <ul className="space-y-2 text-gray-700 pl-6 mt-4">
-                  {proj.highlights.map((highlight, i) => (
-                    <li key={i}>{highlight}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-    );
-  };
-
-  const renderSkills = () => {
-    if (skills.length === 0) return null;
-    return (
-      <section className="mb-12">
-        <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
-          Core Competencies
-        </h2>
-        <div className="grid grid-cols-2 gap-6">
-          {skills.map((skill) => (
-            <div key={skill.id} className="space-y-2">
-              <div className="flex justify-between">
-                <span className="font-medium">{skill.name}</span>
-                <span className="text-sm text-gray-500">{skill.level}/5</span>
-              </div>
-              <div className="w-full bg-gray-200 rounded-full h-2">
-                <div
-                  className="h-2 rounded-full transition-all"
-                  style={{
-                    width: `${skill.level * 20}%`,
-                    backgroundColor: accentColor,
-                  }}
-                />
+              <div style={styles.smallText} className="font-medium text-gray-500 whitespace-nowrap">
+                {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
               </div>
             </div>
-          ))}
-        </div>
-      </section>
-    );
-  };
-
-  const renderCustomSections = () => {
-    if (customSections.length === 0) return null;
-    return (
-      <>
-        {customSections.map((section) => (
-          <section key={section.id} className="mb-12">
-            <h2 className={sectionHeadingClass} style={{ color: accentColor }}>
-              {section.title}
-            </h2>
-            <ul className="space-y-2 text-gray-700 pl-6">
-              {section.items.map((item, i) => (
-                <li key={i}>{item}</li>
+            <ul className={`space-y-[calc(8pt*var(--vs))] text-gray-700`}>
+              {exp.description.map((bullet, i) => (
+                <li key={i} style={styles.bodyText} className="flex items-start">
+                  <span className="mr-3 mt-0.5" style={{ color: accentColor }}>→</span>
+                  <span>{bullet}</span>
+                </li>
               ))}
             </ul>
-          </section>
+          </div>
         ))}
-      </>
-    );
-  };
+      </div>
+    </section>
+  );
+
+  const renderEducation = () => (
+    <section key="education" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Education
+      </div>
+      <div className={`space-y-[calc(28pt*var(--vs))]`}>
+        {education.map((edu) => (
+          <div key={edu.id}>
+            <div className="flex justify-between mb-[calc(8pt*var(--vs))]">
+              <div>
+                <div style={styles.subsectionHeading} className="font-semibold text-gray-900">
+                  {edu.school}
+                </div>
+                <div style={styles.bodyText} className="text-gray-600 mt-[calc(4pt*var(--vs))]">
+                  {edu.degree} in {edu.field}
+                  {edu.gpa && ` • GPA: ${edu.gpa}`}
+                </div>
+              </div>
+              <div style={styles.smallText} className="text-gray-500 whitespace-nowrap">
+                {edu.startDate} – {edu.current ? 'Present' : edu.endDate}
+              </div>
+            </div>
+            {edu.description.length > 0 && (
+              <ul className={`list-disc pl-6 mt-[calc(8pt*var(--vs))] space-y-[calc(4pt*var(--vs))] text-gray-700`}>
+                {edu.description.map((bullet, i) => (
+                  <li key={i} style={styles.bodyText}>{bullet}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+
+  const renderProjects = () => (
+    <section key="projects" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Key Projects
+      </div>
+      <div className={`space-y-[calc(28pt*var(--vs))]`}>
+        {projects.map((proj) => (
+          <div key={proj.id}>
+            <div className="flex justify-between mb-[calc(8pt*var(--vs))]">
+              <div className="flex-1">
+                <div style={styles.subsectionHeading} className="font-semibold text-gray-900">
+                  {proj.name}
+                </div>
+                {proj.description && (
+                  <div style={styles.bodyText} className="text-gray-600 mt-[calc(4pt*var(--vs))]">
+                    {proj.description}
+                  </div>
+                )}
+                {proj.technologies.length > 0 && (
+                  <div className={`flex flex-wrap gap-2 mt-[calc(8pt*var(--vs))]`}>
+                    {proj.technologies.map((tech, i) => (
+                      <span
+                        key={i}
+                        style={{
+                          backgroundColor: `${accentColor}20`,
+                          color: accentColor,
+                          border: `1px solid ${accentColor}`,
+                          fontSize: styles.techBadge.fontSize,
+                        }}
+                        className="px-3 py-1 rounded-full text-xs font-medium"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {proj.link && (
+                  <a
+                    href={proj.link}
+                    style={{ color: accentColor, ...styles.bodyText }}
+                    className="mt-[calc(12pt*var(--vs))] inline-block font-medium"
+                  >
+                    View Project →
+                  </a>
+                )}
+              </div>
+              <div style={styles.smallText} className="text-gray-500 whitespace-nowrap">
+                {proj.startDate} – {proj.current ? 'Present' : proj.endDate}
+              </div>
+            </div>
+            {proj.highlights.length > 0 && (
+              <ul className={`list-disc pl-6 mt-[calc(12pt*var(--vs))] space-y-[calc(4pt*var(--vs))] text-gray-700`}>
+                {proj.highlights.map((highlight, i) => (
+                  <li key={i} style={styles.bodyText}>{highlight}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+
+  const renderSkills = () => (
+    <section key="skills" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Core Competencies
+      </div>
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-[calc(20pt*var(--vs))]`}>
+        {skills.map((skill) => (
+          <div key={skill.id} className={`space-y-[calc(6pt*var(--vs))]`}>
+            <div className="flex justify-between" style={styles.smallText}>
+              <span className="font-medium text-gray-800">{skill.name}</span>
+              <span className="text-gray-500">{skill.level}/5</span>
+            </div>
+            <progress
+              style={{ color: accentColor }}
+              className="progress progress-primary w-full"
+              value={skill.level * 20}
+              max="100"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+
+  const renderCustomSections = () => (
+    <div key="customSections">
+      {customSections.map((section) => (
+        <section key={section.id} className={`mb-[calc(40pt*var(--vs))]`}>
+          <div className={sectionHeadingClass} style={styles.sectionHeading}>
+            {section.title}
+          </div>
+          <ul className={`list-disc pl-6 space-y-[calc(6pt*var(--vs))] text-gray-700`}>
+            {section.items.map((item, i) => (
+              <li key={i} style={styles.bodyText}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
 
   const sectionRenderers: Record<string, () => JSX.Element | null> = {
     heading: renderHeading,
@@ -309,13 +312,16 @@ const ExecutiveTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-8 py-12">
-      {sectionOrder.map((sectionId) => {
-        if (hiddenSections.includes(sectionId)) return null;
-        const renderer = sectionRenderers[sectionId];
-        return renderer ? renderer() : null;
-      })}
-    </div>
+    <>
+      <style dangerouslySetInnerHTML={{ __html: printStyles }} />
+
+      <div className="max-w-4xl mx-auto px-8 py-12" style={{ "--vs": verticalSpacing } as React.CSSProperties}>
+        {sectionOrder.map((sectionId) => {
+          if (hiddenSections.includes(sectionId)) return null;
+          return sectionRenderers[sectionId]?.() ?? null;
+        })}
+      </div>
+    </>
   );
 };
 

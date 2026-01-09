@@ -12,23 +12,34 @@ import { useResumeStore } from "./store/resumeStore";
 import type { Template } from "./types/resume";
 
 // Import modular templates
-import ClassicTemplate from "./templates/Classic";
-import ElegantTemplate from "./templates/Elegant";
-import BoldTemplate from "./templates/Bold";
-import MinimalTemplate from "./templates/Minimal";
-import ExecutiveTemplate from "./templates/Executive";
-import CreativeFlow from "./templates/CreativeFlow";
-import CompactModern from "./templates/CompactModern";
 import Academic from "./templates/Academic";
+import BoldTemplate from "./templates/Bold";
+import ClassicTemplate from "./templates/Classic";
+import CompactModern from "./templates/CompactModern";
+import CreativeFlow from "./templates/CreativeFlow";
+import ElegantTemplate from "./templates/Elegant";
+import ExecutiveTemplate from "./templates/Executive";
+import MinimalTemplate from "./templates/Minimal";
 import Portfolio from "./templates/Portfolio";
 
 function App() {
-  const { resumeData, setTemplate, updateFullData, setAccentColor } =
-    useResumeStore();
+  const {
+    resumeData,
+    setTemplate,
+    updateFullData,
+    setAccentColor,
+    setFontSize,
+    setVerticalSpacing,
+  } = useResumeStore();
 
   const [activeSection, setActiveSection] = useState<string>("heading");
 
-  const { template, accentColor } = resumeData;
+  const {
+    template,
+    accentColor,
+    fontSize = 1.0,
+    verticalSpacing = 1.0,
+  } = resumeData;
 
   // Template mapping
   const templateComponents = {
@@ -43,7 +54,12 @@ function App() {
     portfolio: Portfolio,
   };
 
-  const Template = templateComponents[template];
+  const TemplateComponent =
+    templateComponents[template as keyof typeof templateComponents];
+
+  const templateProps = {
+    data: resumeData,
+  };
 
   // Save resume as JSON
   const handleSave = () => {
@@ -79,11 +95,11 @@ function App() {
           className={`resume-paper bg-white shadow-xl mx-auto max-w-4xl my-8 print:my-0 print:shadow-none print:max-w-none p-10 print:p-12 template-${template}`}
           style={{ "--primary": accentColor } as React.CSSProperties}
         >
-          <Template data={resumeData} />
+          <TemplateComponent {...templateProps} />
         </div>
       </div>
 
-      {/* Right: Editor Sidebar (50% width on desktop, full on mobile) */}
+      {/* Right: Editor Sidebar */}
       <div className="w-full md:w-1/2 overflow-y-auto p-6 print:hidden border-l border-base-300">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
@@ -112,7 +128,7 @@ function App() {
 
         {/* Configuration Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          {/* Left Column: Content & Color */}
+          {/* Left Column: Content, Layout Controls */}
           <div className="space-y-6">
             <section>
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
@@ -134,6 +150,77 @@ function App() {
               </select>
             </section>
 
+            <div className="flex flex-row justify-between">
+              {/* Font Size Slider */}
+              <section>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
+                  Font Size
+                </h3>
+                <div className="flex items-center gap-4">
+                  <input
+                    type="range"
+                    min="0.8"
+                    max="1.3"
+                    step="0.05"
+                    value={fontSize}
+                    onChange={(e) => setFontSize(parseFloat(e.target.value))}
+                    className="range range-primary range-sm"
+                  />
+                  <span className="text-sm font-medium w-12 text-right whitespace-nowrap">
+                    {(fontSize ?? 1.0).toFixed(2)} rem
+                  </span>
+                </div>
+              </section>
+
+              {/* Vertical Spacing Slider */}
+              <section>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
+                  Vertical Spacing
+                </h3>
+                <div className="flex items-center gap-4">
+                  <input
+                    type="range"
+                    min="0.5"
+                    max="2.0"
+                    step="0.1"
+                    value={verticalSpacing}
+                    onChange={(e) =>
+                      setVerticalSpacing(parseFloat(e.target.value))
+                    }
+                    className="range range-primary range-sm"
+                  />
+                  <span className="text-sm font-medium w-12 text-right whitespace-nowrap">
+                    {(verticalSpacing ?? 1.0).toFixed(1)}×
+                  </span>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          {/* Right Column: Template Selector */}
+          <div className="space-y-6">
+            <section>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
+                Template
+              </h3>
+              <select
+                className="select select-bordered w-full select-md"
+                value={template}
+                onChange={(e) => setTemplate(e.target.value as Template)}
+              >
+                <option value="classic">Classic</option>
+                <option value="elegant">Elegant</option>
+                <option value="bold">Bold</option>
+                <option value="minimal">Minimal</option>
+                <option value="executive">Executive</option>
+                <option value="creativeFlow">Creative Flow</option>
+                <option value="compactModern">Compact Modern</option>
+                <option value="academic">Academic</option>
+                <option value="portfolio">Portfolio</option>
+              </select>
+            </section>
+
+            {/* Accent Color */}
             <section>
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                 Color
@@ -164,29 +251,6 @@ function App() {
               </div>
             </section>
           </div>
-
-          {/* Right Column: Templates */}
-          {/* Template Selector */}
-          <section>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
-              Template
-            </h3>
-            <select
-              className="select select-bordered w-full select-md"
-              value={template}
-              onChange={(e) => setTemplate(e.target.value as Template)}
-            >
-              <option value="classic">Classic</option>
-              <option value="elegant">Elegant</option>
-              <option value="bold">Bold</option>
-              <option value="minimal">Minimal</option>
-              <option value="executive">Executive</option>
-              <option value="creativeFlow">Creative Flow</option>
-              <option value="compactModern">Compact Modern</option>
-              <option value="academic">Academic</option>
-              <option value="portfolio">Portfolio</option>
-            </select>
-          </section>
         </div>
 
         {/* Editor Area */}

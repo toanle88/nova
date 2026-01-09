@@ -14,91 +14,115 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     sectionOrder,
     hiddenSections,
     accentColor,
+    fontSize = 1.0,
+    verticalSpacing = 1.0,
   } = data;
 
-  // Bold style: uppercase section titles, thick black bottom border
+  // All sizes in pt units, scaled by fontSize
+  const styles = {
+    headerName: {
+      fontSize: `${56 * fontSize}pt`,
+      color: accentColor,
+    },
+    headerTitle: {
+      fontSize: `${32 * fontSize}pt`,
+    },
+    contactInfo: {
+      fontSize: `${16 * fontSize}pt`,
+    },
+    sectionHeading: {
+      fontSize: `${28 * fontSize}pt`,
+    },
+    subsectionHeading: {
+      fontSize: `${28 * fontSize}pt`,
+    },
+    companyLine: {
+      fontSize: `${22 * fontSize}pt`,
+    },
+    bodyText: {
+      fontSize: `${14 * fontSize}pt`,
+    },
+    dateText: {
+      fontSize: `${16 * fontSize}pt`,
+    },
+    techBadge: {
+      fontSize: `${14 * fontSize}pt`,
+    },
+  };
+
   const sectionHeadingClass =
-    "text-2xl font-bold border-b-4 border-black pb-3 mb-8 uppercase tracking-wider text-black";
+    "font-bold border-b-4 border-black pb-[calc(12pt*var(--vs))] mb-[calc(32pt*var(--vs))] uppercase tracking-wider text-black";
+
+  // Strong print fix: forces Chrome to respect fontSize scaling
+  const printStyles = `
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 1cm;
+      }
+      body {
+        zoom: ${fontSize * 100}%;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  `;
 
   const renderHeading = () => (
-    <header className="text-center mb-12">
-      <h1
-        style={{ color: accentColor }}
-        className="text-6xl font-bold uppercase tracking-tight"
-      >
+    <header key="heading" className={`text-center mb-[calc(48pt*var(--vs))]`}>
+      <div style={styles.headerName} className="font-bold uppercase tracking-tight">
         {heading.name || "Your Name"}
-      </h1>
-      <p className="mt-6 text-3xl font-bold text-black">
+      </div>
+      <div style={styles.headerTitle} className="mt-[calc(24pt*var(--vs))] font-bold text-black">
         {heading.title || "Professional Title"}
-      </p>
-      <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-8 text-lg font-medium text-black">
-        {heading.email && <span>{heading.email}</span>}
-        {heading.phone && <span>{heading.phone}</span>}
-        {heading.location && <span>{heading.location}</span>}
-        {/* LinkedIn */}
+      </div>
+      <div
+        style={styles.contactInfo}
+        className={`flex flex-wrap justify-center gap-x-8 gap-y-[calc(12pt*var(--vs))] mt-[calc(32pt*var(--vs))] font-medium text-black`}
+      >
+        {heading.email && <div>{heading.email}</div>}
+        {heading.phone && <div>{heading.phone}</div>}
+        {heading.location && <div>{heading.location}</div>}
         {heading.linkedin && (
           <div>
             <a
               href={`https://${heading.linkedin}`}
-              target="_blank"
-              rel="noopener noreferrer"
               className="link print:hidden"
               style={{ color: accentColor }}
             >
               {heading.linkedin}
             </a>
-            <span
-              className="hidden print:inline"
-              style={{ color: accentColor }}
-            >
+            <div className="hidden print:inline" style={{ color: accentColor }}>
               {heading.linkedin}
-            </span>
+            </div>
           </div>
         )}
-
-        {/* GitHub */}
         {heading.github && (
           <div>
             <a
               href={`https://${heading.github}`}
-              target="_blank"
-              rel="noopener noreferrer"
               className="link print:hidden"
               style={{ color: accentColor }}
             >
               {heading.github}
             </a>
-            <span
-              className="hidden print:inline"
-              style={{ color: accentColor }}
-            >
+            <div className="hidden print:inline" style={{ color: accentColor }}>
               {heading.github}
-            </span>
+            </div>
           </div>
         )}
-
-        {/* Website */}
         {heading.website && (
           <div>
             <a
-              href={
-                heading.website.startsWith("http")
-                  ? heading.website
-                  : `https://${heading.website}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
+              href={heading.website.startsWith("http") ? heading.website : `https://${heading.website}`}
               className="link print:hidden"
               style={{ color: accentColor }}
             >
               {heading.website}
             </a>
-            <span
-              className="hidden print:inline"
-              style={{ color: accentColor }}
-            >
+            <div className="hidden print:inline" style={{ color: accentColor }}>
               {heading.website}
-            </span>
+            </div>
           </div>
         )}
       </div>
@@ -106,37 +130,39 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderSummary = () => (
-    <section className="mb-12">
-      <p className="text-lg leading-relaxed text-black whitespace-pre-wrap">
+    <section key="summary" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div style={styles.bodyText} className="leading-relaxed text-black whitespace-pre-wrap">
         {summary}
-      </p>
+      </div>
     </section>
   );
 
   const renderExperience = () => (
-    <section className="mb-12">
-      <h2 className={sectionHeadingClass}>Experience</h2>
-      <div className="space-y-10">
+    <section key="experience" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Experience
+      </div>
+      <div className={`space-y-[calc(32pt*var(--vs))]`}>
         {experience.map((exp) => (
           <div key={exp.id}>
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="text-2xl font-bold text-black">
+                <div style={styles.subsectionHeading} className="font-bold text-black">
                   {exp.position}
-                </h3>
-                <p className="text-xl font-semibold text-black mt-1">
+                </div>
+                <div style={styles.companyLine} className="font-semibold text-black mt-[calc(6pt*var(--vs))]">
                   {exp.company}
                   {exp.location && ` • ${exp.location}`}
-                </p>
+                </div>
               </div>
-              <span className="text-lg font-medium text-black whitespace-nowrap">
+              <div style={styles.dateText} className="font-medium text-black whitespace-nowrap">
                 {exp.startDate} – {exp.current ? "Present" : exp.endDate}
-              </span>
+              </div>
             </div>
-            <ul className="list-none pl-0 mt-4 space-y-3">
+            <ul className={`list-none pl-0 mt-[calc(12pt*var(--vs))] space-y-[calc(8pt*var(--vs))]`}>
               {exp.description.map((bullet, i) => (
-                <li key={i} className="text-black relative pl-8">
-                  <span className="absolute left-0 top-1 text-2xl">•</span>
+                <li key={i} style={styles.bodyText} className="text-black relative pl-8">
+                  <span className="absolute left-0 top-0 text-3xl leading-none">•</span>
                   {bullet}
                 </li>
               ))}
@@ -148,28 +174,32 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderEducation = () => (
-    <section className="mb-12">
-      <h2 className={sectionHeadingClass}>Education</h2>
-      <div className="space-y-10">
+    <section key="education" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Education
+      </div>
+      <div className={`space-y-[calc(32pt*var(--vs))]`}>
         {education.map((edu) => (
           <div key={edu.id}>
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="text-2xl font-bold text-black">{edu.school}</h3>
-                <p className="text-xl font-semibold text-black mt-1">
+                <div style={styles.subsectionHeading} className="font-bold text-black">
+                  {edu.school}
+                </div>
+                <div style={styles.companyLine} className="font-semibold text-black mt-[calc(6pt*var(--vs))]">
                   {edu.degree} in {edu.field}
                   {edu.gpa && ` • GPA: ${edu.gpa}`}
-                </p>
+                </div>
               </div>
-              <span className="text-lg font-medium text-black whitespace-nowrap">
+              <div style={styles.dateText} className="font-medium text-black whitespace-nowrap">
                 {edu.startDate} – {edu.current ? "Present" : edu.endDate}
-              </span>
+              </div>
             </div>
             {edu.description.length > 0 && (
-              <ul className="list-none pl-0 mt-4 space-y-3">
+              <ul className={`list-none pl-0 mt-[calc(12pt*var(--vs))] space-y-[calc(8pt*var(--vs))]`}>
                 {edu.description.map((bullet, i) => (
-                  <li key={i} className="text-black relative pl-8">
-                    <span className="absolute left-0 top-1 text-2xl">•</span>
+                  <li key={i} style={styles.bodyText} className="text-black relative pl-8">
+                    <span className="absolute left-0 top-0 text-3xl leading-none">•</span>
                     {bullet}
                   </li>
                 ))}
@@ -182,22 +212,31 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderProjects = () => (
-    <section className="mb-12">
-      <h2 className={sectionHeadingClass}>Projects</h2>
-      <div className="space-y-10">
+    <section key="projects" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Projects
+      </div>
+      <div className={`space-y-[calc(32pt*var(--vs))]`}>
         {projects.map((proj) => (
           <div key={proj.id}>
             <div className="flex justify-between items-start">
               <div>
-                <h3 className="text-2xl font-bold text-black">{proj.name}</h3>
-                <p className="text-lg text-black mt-2">{proj.description}</p>
+                <div style={styles.subsectionHeading} className="font-bold text-black">
+                  {proj.name}
+                </div>
+                <div style={styles.bodyText} className="text-black mt-[calc(8pt*var(--vs))]">
+                  {proj.description}
+                </div>
                 {proj.technologies.length > 0 && (
-                  <div className="flex flex-wrap gap-3 mt-4">
+                  <div className={`flex flex-wrap gap-3 mt-[calc(12pt*var(--vs))]`}>
                     {proj.technologies.map((tech, i) => (
                       <span
                         key={i}
+                        style={{
+                          backgroundColor: accentColor,
+                          fontSize: styles.techBadge.fontSize,
+                        }}
                         className="px-4 py-2 text-white font-bold rounded"
-                        style={{ backgroundColor: accentColor }}
                       >
                         {tech}
                       </span>
@@ -207,24 +246,22 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
                 {proj.link && (
                   <a
                     href={proj.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-block text-xl font-bold"
-                    style={{ color: accentColor }}
+                    style={{ color: accentColor, ...styles.bodyText }}
+                    className="mt-[calc(12pt*var(--vs))] inline-block font-bold"
                   >
                     View Project →
                   </a>
                 )}
               </div>
-              <span className="text-lg font-medium text-black whitespace-nowrap">
+              <div style={styles.dateText} className="font-medium text-black whitespace-nowrap">
                 {proj.startDate} – {proj.current ? "Present" : proj.endDate}
-              </span>
+              </div>
             </div>
             {proj.highlights.length > 0 && (
-              <ul className="list-none pl-0 mt-4 space-y-3">
+              <ul className={`list-none pl-0 mt-[calc(12pt*var(--vs))] space-y-[calc(8pt*var(--vs))]`}>
                 {proj.highlights.map((highlight, i) => (
-                  <li key={i} className="text-black relative pl-8">
-                    <span className="absolute left-0 top-1 text-2xl">•</span>
+                  <li key={i} style={styles.bodyText} className="text-black relative pl-8">
+                    <span className="absolute left-0 top-0 text-3xl leading-none">•</span>
                     {highlight}
                   </li>
                 ))}
@@ -237,20 +274,24 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderSkills = () => (
-    <section className="mb-12">
-      <h2 className={sectionHeadingClass}>Skills</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <section key="skills" className={`mb-[calc(40pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Skills
+      </div>
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-[calc(24pt*var(--vs))]`}>
         {skills.map((skill) => (
-          <div key={skill.id} className="space-y-3">
+          <div key={skill.id} className={`space-y-[calc(8pt*var(--vs))]`}>
             <div className="flex justify-between items-center">
-              <span className="text-xl font-bold text-black">{skill.name}</span>
-              <span className="text-xl font-bold text-black">
+              <span style={styles.subsectionHeading} className="font-bold text-black">
+                {skill.name}
+              </span>
+              <span style={styles.dateText} className="font-bold text-black">
                 {skill.level}/5
               </span>
             </div>
             <progress
-              className="progress progress-primary h-4"
               style={{ color: accentColor }}
+              className="progress progress-primary w-full h-5"
               value={skill.level * 20}
               max="100"
             />
@@ -261,21 +302,23 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderCustomSections = () => (
-    <>
+    <div key="customSections">
       {customSections.map((section) => (
-        <section key={section.id} className="mb-12">
-          <h2 className={sectionHeadingClass}>{section.title}</h2>
-          <ul className="list-none pl-0 space-y-4">
+        <section key={section.id} className={`mb-[calc(40pt*var(--vs))]`}>
+          <div className={sectionHeadingClass} style={styles.sectionHeading}>
+            {section.title}
+          </div>
+          <ul className={`list-none pl-0 space-y-[calc(12pt*var(--vs))]`}>
             {section.items.map((item, i) => (
-              <li key={i} className="text-lg text-black relative pl-8">
-                <span className="absolute left-0 top-1 text-2xl">•</span>
+              <li key={i} style={styles.bodyText} className="text-black relative pl-8">
+                <span className="absolute left-0 top-0 text-3xl leading-none">•</span>
                 {item}
               </li>
             ))}
           </ul>
         </section>
       ))}
-    </>
+    </div>
   );
 
   const sectionRenderers: Record<string, () => JSX.Element | null> = {
@@ -290,11 +333,14 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 
   return (
     <>
-      {sectionOrder.map((sectionId) => {
-        if (hiddenSections.includes(sectionId)) return null;
-        const renderer = sectionRenderers[sectionId];
-        return renderer ? renderer() : null;
-      })}
+      <style dangerouslySetInnerHTML={{ __html: printStyles }} />
+
+      <div style={{ "--vs": verticalSpacing } as React.CSSProperties}>
+        {sectionOrder.map((sectionId) => {
+          if (hiddenSections.includes(sectionId)) return null;
+          return sectionRenderers[sectionId]?.() ?? null;
+        })}
+      </div>
     </>
   );
 };

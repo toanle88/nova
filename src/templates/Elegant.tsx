@@ -14,94 +14,135 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     sectionOrder,
     hiddenSections,
     accentColor,
+    fontSize = 1.0,
+    verticalSpacing = 1.0,
   } = data;
 
+  // All sizes in pt units, scaled by fontSize
+  const styles = {
+    headerName: {
+      fontSize: `${48 * fontSize}pt`,
+      color: accentColor,
+    },
+    headerTitle: {
+      fontSize: `${24 * fontSize}pt`,
+    },
+    contactInfo: {
+      fontSize: `${12 * fontSize}pt`,
+    },
+    sectionHeading: {
+      fontSize: `${28 * fontSize}pt`,
+    },
+    subsectionHeading: {
+      fontSize: `${20 * fontSize}pt`,
+    },
+    bodyText: {
+      fontSize: `${13 * fontSize}pt`,
+    },
+    smallText: {
+      fontSize: `${11 * fontSize}pt`,
+    },
+    techBadge: {
+      fontSize: `${11 * fontSize}pt`,
+    },
+  };
+
   const sectionHeadingClass =
-    'text-2xl font-serif font-bold border-b border-gray-300 pb-3 mb-6 tracking-wide text-gray-800';
+    "font-serif font-bold border-b border-gray-300 pb-[calc(12pt*var(--vs))] mb-[calc(24pt*var(--vs))] tracking-wide text-gray-800";
+
+  // Strong print fix: forces Chrome to respect fontSize scaling
+  const printStyles = `
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 1cm;
+      }
+      body {
+        zoom: ${fontSize * 100}%;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  `;
 
   const renderHeading = () => (
-    <header className="text-center mb-10">
-      <h1
-        style={{ color: accentColor }}
-        className="text-5xl font-serif font-bold text-gray-800 tracking-tight"
-      >
+    <header key="heading" className={`text-center mb-[calc(40pt*var(--vs))]`}>
+      <div style={styles.headerName} className="font-serif font-bold tracking-tight text-gray-800">
         {heading.name || 'Your Name'}
-      </h1>
-      <p className="mt-4 text-2xl text-gray-600 font-light">
+      </div>
+      <div style={styles.headerTitle} className="mt-[calc(16pt*var(--vs))] text-gray-600 font-light">
         {heading.title || 'Professional Title'}
-      </p>
-      <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 mt-6 text-gray-600">
-        {heading.email && <span>{heading.email}</span>}
-        {heading.phone && <span>{heading.phone}</span>}
-        {heading.location && <span>{heading.location}</span>}
+      </div>
+      <div
+        style={styles.contactInfo}
+        className={`flex flex-wrap justify-center gap-x-8 gap-y-[calc(8pt*var(--vs))] mt-[calc(20pt*var(--vs))] text-gray-600`}
+      >
+        {heading.email && <div>{heading.email}</div>}
+        {heading.phone && <div>{heading.phone}</div>}
+        {heading.location && <div>{heading.location}</div>}
         {heading.linkedin && (
-          <a
-            href={`https://${heading.linkedin}`}
-            className="link print:hidden"
-          >
-            {heading.linkedin}
-          </a>
-        )}
-        {heading.linkedin && (
-          <span className="hidden print:inline">{heading.linkedin}</span>
+          <div>
+            <a href={`https://${heading.linkedin}`} className="link print:hidden">
+              {heading.linkedin}
+            </a>
+            <div className="hidden print:inline">{heading.linkedin}</div>
+          </div>
         )}
         {heading.github && (
-          <a
-            href={`https://${heading.github}`}
-            className="link print:hidden"
-          >
-            {heading.github}
-          </a>
-        )}
-        {heading.github && (
-          <span className="hidden print:inline">{heading.github}</span>
+          <div>
+            <a href={`https://${heading.github}`} className="link print:hidden">
+              {heading.github}
+            </a>
+            <div className="hidden print:inline">{heading.github}</div>
+          </div>
         )}
         {heading.website && (
-          <a
-            href={`https://${heading.website}`}
-            className="link print:hidden"
-          >
-            {heading.website}
-          </a>
-        )}
-        {heading.website && (
-          <span className="hidden print:inline">{heading.website}</span>
+          <div>
+            <a href={`https://${heading.website}`} className="link print:hidden">
+              {heading.website}
+            </a>
+            <div className="hidden print:inline">{heading.website}</div>
+          </div>
         )}
       </div>
     </header>
   );
 
   const renderSummary = () => (
-    <section className="mb-10">
-      <p className="text-gray-700 leading-relaxed whitespace-pre-wrap text-lg">
+    <section key="summary" className={`mb-[calc(32pt*var(--vs))]`}>
+      <div style={styles.bodyText} className="text-gray-700 leading-relaxed whitespace-pre-wrap">
         {summary}
-      </p>
+      </div>
     </section>
   );
 
   const renderExperience = () => (
-    <section className="mb-10">
-      <h2 className={sectionHeadingClass}>Experience</h2>
-      <div className="space-y-8">
+    <section key="experience" className={`mb-[calc(32pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Experience
+      </div>
+      <div className={`space-y-[calc(24pt*var(--vs))]`}>
         {experience.map((exp) => (
           <div key={exp.id}>
-            <div className="flex justify-between items-start">
+            <div className="flex justify-between items-baseline">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900">
+                <div style={styles.subsectionHeading} className="font-semibold text-gray-900">
                   {exp.position}
-                </h3>
-                <p className="text-gray-600 mt-1">
+                </div>
+                <div style={styles.bodyText} className="text-gray-600 mt-[calc(4pt*var(--vs))]">
                   {exp.company}
                   {exp.location && ` • ${exp.location}`}
-                </p>
+                </div>
               </div>
-              <span className="text-gray-500 text-sm whitespace-nowrap">
+              <div style={styles.smallText} className="text-gray-500 whitespace-nowrap">
                 {exp.startDate} – {exp.current ? 'Present' : exp.endDate}
-              </span>
+              </div>
             </div>
-            <ul className="list-disc pl-6 mt-3 space-y-2 text-gray-700">
+            <ul className={`list-disc pl-6 mt-[calc(8pt*var(--vs))] space-y-[calc(4pt*var(--vs))] text-gray-700`}>
               {exp.description.map((bullet, i) => (
-                <li key={i}>{bullet}</li>
+                <li key={i} style={styles.bodyText}>
+                  {bullet}
+                </li>
               ))}
             </ul>
           </div>
@@ -111,29 +152,33 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderEducation = () => (
-    <section className="mb-10">
-      <h2 className={sectionHeadingClass}>Education</h2>
-      <div className="space-y-8">
+    <section key="education" className={`mb-[calc(32pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Education
+      </div>
+      <div className={`space-y-[calc(24pt*var(--vs))]`}>
         {education.map((edu) => (
           <div key={edu.id}>
-            <div className="flex justify-between items-start">
+            <div className="flex justify-between items-baseline">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900">
+                <div style={styles.subsectionHeading} className="font-semibold text-gray-900">
                   {edu.school}
-                </h3>
-                <p className="text-gray-600 mt-1">
+                </div>
+                <div style={styles.bodyText} className="text-gray-600 mt-[calc(4pt*var(--vs))]">
                   {edu.degree} in {edu.field}
                   {edu.gpa && ` • GPA: ${edu.gpa}`}
-                </p>
+                </div>
               </div>
-              <span className="text-gray-500 text-sm whitespace-nowrap">
+              <div style={styles.smallText} className="text-gray-500 whitespace-nowrap">
                 {edu.startDate} – {edu.current ? 'Present' : edu.endDate}
-              </span>
+              </div>
             </div>
             {edu.description.length > 0 && (
-              <ul className="list-disc pl-6 mt-3 space-y-2 text-gray-700">
+              <ul className={`list-disc pl-6 mt-[calc(8pt*var(--vs))] space-y-[calc(4pt*var(--vs))] text-gray-700`}>
                 {edu.description.map((bullet, i) => (
-                  <li key={i}>{bullet}</li>
+                  <li key={i} style={styles.bodyText}>
+                    {bullet}
+                  </li>
                 ))}
               </ul>
             )}
@@ -144,51 +189,59 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderProjects = () => (
-    <section className="mb-10">
-      <h2 className={sectionHeadingClass}>Projects</h2>
-      <div className="space-y-8">
+    <section key="projects" className={`mb-[calc(32pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Projects
+      </div>
+      <div className={`space-y-[calc(24pt*var(--vs))]`}>
         {projects.map((proj) => (
           <div key={proj.id}>
-            <div className="flex justify-between items-start">
+            <div className="flex justify-between items-baseline">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900">
+                <div style={styles.subsectionHeading} className="font-semibold text-gray-900">
                   {proj.name}
-                </h3>
-                <p className="text-gray-700 mt-1">{proj.description}</p>
+                </div>
+                <div style={styles.bodyText} className="text-gray-700 mt-[calc(4pt*var(--vs))]">
+                  {proj.description}
+                </div>
                 {proj.technologies.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-3">
+                  <div className={`flex flex-wrap gap-2 mt-[calc(8pt*var(--vs))]`}>
                     {proj.technologies.map((tech, i) => (
-                      <span
+                      <div
                         key={i}
-                        className="badge badge-lg text-white"
-                        style={{ backgroundColor: accentColor }}
+                        style={{
+                          backgroundColor: accentColor,
+                          fontSize: styles.techBadge.fontSize,
+                        }}
+                        className="px-3 py-1 rounded text-white"
                       >
                         {tech}
-                      </span>
+                      </div>
                     ))}
                   </div>
                 )}
-                {proj.link && (
-                  <a
-                    href={proj.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link mt-3 inline-block"
-                  >
-                    View Project →
-                  </a>
-                )}
               </div>
-              <span className="text-gray-500 text-sm whitespace-nowrap">
+              <div style={styles.smallText} className="text-gray-500 whitespace-nowrap">
                 {proj.startDate} – {proj.current ? 'Present' : proj.endDate}
-              </span>
+              </div>
             </div>
             {proj.highlights.length > 0 && (
-              <ul className="list-disc pl-6 mt-3 space-y-2 text-gray-700">
+              <ul className={`list-disc pl-6 mt-[calc(8pt*var(--vs))] space-y-[calc(4pt*var(--vs))] text-gray-700`}>
                 {proj.highlights.map((highlight, i) => (
-                  <li key={i}>{highlight}</li>
+                  <li key={i} style={styles.bodyText}>
+                    {highlight}
+                  </li>
                 ))}
               </ul>
+            )}
+            {proj.link && (
+              <a
+                href={proj.link}
+                style={styles.bodyText}
+                className="link mt-[calc(8pt*var(--vs))] block"
+              >
+                View Project →
+              </a>
             )}
           </div>
         ))}
@@ -197,18 +250,20 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderSkills = () => (
-    <section className="mb-10">
-      <h2 className={sectionHeadingClass}>Skills</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section key="skills" className={`mb-[calc(32pt*var(--vs))]`}>
+      <div className={sectionHeadingClass} style={styles.sectionHeading}>
+        Skills
+      </div>
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-[calc(16pt*var(--vs))]`}>
         {skills.map((skill) => (
-          <div key={skill.id} className="space-y-2">
-            <div className="flex justify-between text-base">
-              <span className="font-medium text-gray-800">{skill.name}</span>
-              <span className="text-gray-500">{skill.level}/5</span>
+          <div key={skill.id} className={`space-y-[calc(4pt*var(--vs))]`}>
+            <div className="flex justify-between" style={styles.smallText}>
+              <div className="font-medium text-gray-800">{skill.name}</div>
+              <div className="text-gray-500">{skill.level}/5</div>
             </div>
             <progress
-              className="progress progress-primary"
               style={{ color: accentColor }}
+              className="progress progress-primary w-full"
               value={skill.level * 20}
               max="100"
             />
@@ -219,18 +274,22 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   );
 
   const renderCustomSections = () => (
-    <>
+    <div key="customSections">
       {customSections.map((section) => (
-        <section key={section.id} className="mb-10">
-          <h2 className={sectionHeadingClass}>{section.title}</h2>
-          <ul className="list-disc pl-6 space-y-2 text-gray-700 text-lg">
+        <section key={section.id} className={`mb-[calc(32pt*var(--vs))]`}>
+          <div className={sectionHeadingClass} style={styles.sectionHeading}>
+            {section.title}
+          </div>
+          <ul className={`list-disc pl-6 space-y-[calc(6pt*var(--vs))] text-gray-700`}>
             {section.items.map((item, i) => (
-              <li key={i}>{item}</li>
+              <li key={i} style={styles.bodyText}>
+                {item}
+              </li>
             ))}
           </ul>
         </section>
       ))}
-    </>
+    </div>
   );
 
   const sectionRenderers: Record<string, () => JSX.Element | null> = {
@@ -245,11 +304,14 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 
   return (
     <>
-      {sectionOrder.map((sectionId) => {
-        if (hiddenSections.includes(sectionId)) return null;
-        const renderer = sectionRenderers[sectionId];
-        return renderer ? renderer() : null;
-      })}
+      <style dangerouslySetInnerHTML={{ __html: printStyles }} />
+
+      <div style={{ "--vs": verticalSpacing } as React.CSSProperties}>
+        {sectionOrder.map((sectionId) => {
+          if (hiddenSections.includes(sectionId)) return null;
+          return sectionRenderers[sectionId]?.() ?? null;
+        })}
+      </div>
     </>
   );
 };
