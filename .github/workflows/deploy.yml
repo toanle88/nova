@@ -12,6 +12,7 @@ on:
 
 jobs:
   build_and_deploy:
+    name: "🚀 Build & Deploy: Production"
     if: github.event_name != 'pull_request' || github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
@@ -38,6 +39,7 @@ jobs:
           output_location: "dist"
 
   close_pull_request:
+    name: "🧹 Cleanup: Close PR Staging"
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
     runs-on: ubuntu-latest
     steps:
