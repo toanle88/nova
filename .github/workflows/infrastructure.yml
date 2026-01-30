@@ -1,10 +1,12 @@
-name: '01 - Infrastructure'
+name: '01 - Infrastructure (Terraform)'
+
+run-name: "🏗️ Infra: ${{ github.ref_name }} | @${{ github.actor }}"
 
 on:
-  workflow_dispatch: # Manual trigger
+  workflow_dispatch:
   push:
     paths:
-      - 'infra/**' # Only run if infra files change
+      - 'infra/**'
     branches: [ "master" ]
 
 permissions:
@@ -12,14 +14,13 @@ permissions:
   contents: read
 
 jobs:
-  terraform_provisioning:
-    name: "🛠️ Terraform: Init & Apply"
+  # JOB 1: Preview the changes (Automatic)
+  terraform_plan:
+    name: "🔍 Terraform: Plan"
     runs-on: ubuntu-latest
-    # Add this line here to apply it to all steps in the job
     defaults:
       run:
-        working-directory: ./infra 
-    
+        working-directory: ./infra
     env:
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
@@ -27,18 +28,48 @@ jobs:
       ARM_USE_OIDC: true
 
     steps:
-      - name: "📂 Checkout Infrastructure Code"
+      - name: "📂 Checkout Code"
         uses: actions/checkout@v4
 
-      - name: "⚙️ Setup Terraform CLI"
+      - name: "⚙️ Setup Terraform"
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_wrapper: false
 
-      - name: "📥 Initialize Terraform Backend"
-        run: |
-          terraform init \
-            -backend-config="storage_account_name=${{ secrets.STORAGE_ACCOUNT_NAME }}"
+      - name: "📥 Initialize"
+        run: terraform init -backend-config="storage_account_name=${{ secrets.STORAGE_ACCOUNT_NAME }}"
 
-      - name: "🚀 Execute Terraform Apply"
-        run: terraform apply -auto-approve
+      - name: "🔍 Run Plan"
+        run: terraform plan -input=false
+
+  # JOB 2: Apply the changes (Requires Approval)
+  terraform_deploy:
+    name: "🚀 Terraform: Deploy"
+    needs: terraform_plan # Only runs if Plan succeeds
+    runs-on: ubuntu-latest
+    environment: production # This triggers the manual approval button
+    
+    defaults:
+      run:
+        working-directory: ./infra
+
+    env:
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      ARM_USE_OIDC: true
+
+    steps:
+      - name: "📂 Checkout Code"
+        uses: actions/checkout@v4
+
+      - name: "⚙️ Setup Terraform"
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: "📥 Initialize"
+        run: terraform init -backend-config="storage_account_name=${{ secrets.STORAGE_ACCOUNT_NAME }}"
+
+      - name: "🚀 Execute Apply"
+        run: terraform apply -auto-approve -input=false
