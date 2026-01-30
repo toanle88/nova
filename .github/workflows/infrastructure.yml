@@ -12,9 +12,14 @@ permissions:
   contents: read
 
 jobs:
-  terraform:
+  terraform_provisioning:
     name: "🛠️ Terraform: Init & Apply"
     runs-on: ubuntu-latest
+    # Add this line here to apply it to all steps in the job
+    defaults:
+      run:
+        working-directory: ./infra 
+    
     env:
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
@@ -22,15 +27,18 @@ jobs:
       ARM_USE_OIDC: true
 
     steps:
-      - uses: actions/checkout@v4
+      - name: "📂 Checkout Infrastructure Code"
+        uses: actions/checkout@v4
 
-      - name: Setup Terraform
+      - name: "⚙️ Setup Terraform CLI"
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_wrapper: false
 
-      - name: Terraform Init
-        run: terraform init -backend-config="storage_account_name=${{ secrets.STORAGE_ACCOUNT_NAME }}"
+      - name: "📥 Initialize Terraform Backend"
+        run: |
+          terraform init \
+            -backend-config="storage_account_name=${{ secrets.STORAGE_ACCOUNT_NAME }}"
 
-      - name: Terraform Apply
+      - name: "🚀 Execute Terraform Apply"
         run: terraform apply -auto-approve
