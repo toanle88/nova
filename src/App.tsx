@@ -9,6 +9,7 @@ import SkillsEditor from "./components/editors/SkillsEditor";
 import SummaryEditor from "./components/editors/SummaryEditor";
 import { useResumeStore } from "./store/resumeStore";
 import type { Template, ResumeData } from "./types/resume";
+import { resumeSchema } from "./schemas/resumeSchema";
 
 import Academic from "./templates/Academic";
 import BoldTemplate from "./templates/Bold";
@@ -72,9 +73,17 @@ function App() {
     reader.onload = (ev) => {
       try {
         const loaded = JSON.parse(ev.target?.result as string);
-        updateFullData(loaded);
+        const result = resumeSchema.safeParse(loaded);
+
+        if (result.success) {
+          updateFullData(result.data as ResumeData);
+        } else {
+          console.error("Schema validation failed", result.error);
+          alert("Selected file is not a valid Nova resume. Please check the format.");
+        }
       } catch (error) {
         console.error("Failed to parse resume data", error);
+        alert("Selected file is corrupted or not a valid JSON.");
       }
     };
     reader.readAsText(file);
@@ -233,11 +242,10 @@ function App() {
                   <button
                     key={color}
                     onClick={() => setAccentColor(color)}
-                    className={`w-8 h-8 rounded-full border-2 ${
-                      accentColor === color
+                    className={`w-8 h-8 rounded-full border-2 ${accentColor === color
                         ? "ring-2 ring-primary ring-offset-1"
                         : "border-gray-300"
-                    }`}
+                      }`}
                     style={{ backgroundColor: color }}
                   />
                 ))}
