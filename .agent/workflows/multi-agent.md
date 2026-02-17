@@ -44,6 +44,8 @@ This workflow orchestrates a full development cycle using the defined personas: 
 3. **Action**:
    - Validate reports from Tester, Security, and Performance phases.
    - Enforce "String ID" and "No Comments" rules.
+   - // turbo
+     Verify build success using `npm run build` or the equivalent command.
 4. **Output**: A "Code Review" artifact with "Request Changes" or "Approve".
 5. **On Approval**:
    - If the code is approved, commit the changes to git.
