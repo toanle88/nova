@@ -1,4 +1,4 @@
-// src/components/editors/HeadingEditor.tsx
+
 import { useResumeStore } from '../../store/resumeStore';
 
 export default function HeadingEditor() {

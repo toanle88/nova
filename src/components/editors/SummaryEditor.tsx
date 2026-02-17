@@ -1,4 +1,4 @@
-// src/components/editors/SummaryEditor.tsx
+
 import { useResumeStore } from "../../store/resumeStore";
 
 export default function SummaryEditor() {

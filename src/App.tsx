@@ -1,5 +1,4 @@
-// src/App.tsx
-import { useState } from "react";
+import { useState, useMemo, useCallback } from "react";
 import CustomSectionsEditor from "./components/editors/CustomSectionsEditor";
 import EducationEditor from "./components/editors/EducationEditor";
 import ExperienceEditor from "./components/editors/ExperienceEditor";
@@ -9,9 +8,8 @@ import SectionOrderEditor from "./components/editors/SectionOrderEditor";
 import SkillsEditor from "./components/editors/SkillsEditor";
 import SummaryEditor from "./components/editors/SummaryEditor";
 import { useResumeStore } from "./store/resumeStore";
-import type { Template } from "./types/resume";
+import type { Template, ResumeData } from "./types/resume";
 
-// Import modular templates
 import Academic from "./templates/Academic";
 import BoldTemplate from "./templates/Bold";
 import ClassicTemplate from "./templates/Classic";
@@ -41,8 +39,7 @@ function App() {
     verticalSpacing = 1.0,
   } = resumeData;
 
-  // Template mapping
-  const templateComponents = {
+  const templateComponents: Record<Template, React.FC<{ data: ResumeData }>> = useMemo(() => ({
     classic: ClassicTemplate,
     elegant: ElegantTemplate,
     bold: BoldTemplate,
@@ -52,17 +49,11 @@ function App() {
     compactModern: CompactModern,
     academic: Academic,
     portfolio: Portfolio,
-  };
+  }), []);
 
-  const TemplateComponent =
-    templateComponents[template as keyof typeof templateComponents];
+  const TemplateComponent = templateComponents[template as Template] || ClassicTemplate;
 
-  const templateProps = {
-    data: resumeData,
-  };
-
-  // Save resume as JSON
-  const handleSave = () => {
+  const handleSave = useCallback(() => {
     const dataStr = JSON.stringify(resumeData, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -71,25 +62,31 @@ function App() {
     link.download = `nova-resume-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     URL.revokeObjectURL(url);
-  };
+  }, [resumeData]);
 
-  // Load resume from JSON
-  const handleLoad = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleLoad = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
     reader.onload = (ev) => {
-      const loaded = JSON.parse(ev.target?.result as string);
-      updateFullData(loaded);
+      try {
+        const loaded = JSON.parse(ev.target?.result as string);
+        updateFullData(loaded);
+      } catch (error) {
+        console.error("Failed to parse resume data", error);
+      }
     };
     reader.readAsText(file);
     e.target.value = "";
-  };
+  }, [updateFullData]);
+
+  const handlePrint = useCallback(() => {
+    window.print();
+  }, []);
 
   return (
     <div className="flex h-screen bg-base-100">
-      {/* Left: Resume Preview (50% width) */}
       <div className="w-full md:w-1/2 overflow-y-auto bg-gray-50 print:w-full print:bg-white print:border-none">
         <div
           className={`resume-paper bg-white shadow-xl mx-auto max-w-4xl my-8 print:my-0 print:shadow-none print:max-w-none p-10 print:p-12 template-${template}`}
@@ -97,13 +94,11 @@ function App() {
             { "--primary": accentColor, width: "210mm" } as React.CSSProperties
           }
         >
-          <TemplateComponent {...templateProps} />
+          <TemplateComponent data={resumeData} />
         </div>
       </div>
 
-      {/* Right: Editor Sidebar */}
       <div className="w-full md:w-1/2 overflow-y-auto p-6 print:hidden border-l border-base-300">
-        {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <a href="/">
             <div className="text-2xl font-bold text-purple-700">RESUME</div>
@@ -122,7 +117,7 @@ function App() {
               />
             </label>
             <button
-              onClick={() => window.print()}
+              onClick={handlePrint}
               className="btn btn-sm btn-secondary"
             >
               📄 PDF
@@ -130,9 +125,7 @@ function App() {
           </div>
         </div>
 
-        {/* Configuration Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          {/* Left Column: Content, Layout Controls */}
           <div className="space-y-6">
             <section>
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
@@ -155,7 +148,6 @@ function App() {
             </section>
 
             <div className="flex flex-row justify-between">
-              {/* Font Size Slider */}
               <section>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                   Font Size
@@ -176,7 +168,6 @@ function App() {
                 </div>
               </section>
 
-              {/* Vertical Spacing Slider */}
               <section>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                   Vertical Spacing
@@ -201,7 +192,6 @@ function App() {
             </div>
           </div>
 
-          {/* Right Column: Template Selector */}
           <div className="space-y-6">
             <section>
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
@@ -224,7 +214,6 @@ function App() {
               </select>
             </section>
 
-            {/* Accent Color */}
             <section>
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                 Color
@@ -257,7 +246,6 @@ function App() {
           </div>
         </div>
 
-        {/* Editor Area */}
         <div className="divider opacity-50">Editor</div>
         <div className="card bg-base-200 p-6 shadow-inner min-h-100">
           {activeSection === "heading" && <HeadingEditor />}
@@ -275,3 +263,4 @@ function App() {
 }
 
 export default App;
+

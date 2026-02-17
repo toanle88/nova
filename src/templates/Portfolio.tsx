@@ -1,4 +1,4 @@
-// src/templates/Portfolio.tsx
+
 import React, { type JSX } from "react";
 import type { ResumeData } from "../types/resume";
 
@@ -18,7 +18,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     verticalSpacing = 1.0,
   } = data;
 
-  // All sizes in pt units, scaled by fontSize
+
   const styles = {
     headerName: {
       fontSize: `${72 * fontSize}pt`,
@@ -55,7 +55,7 @@ const PortfolioTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     },
   };
 
-  // Strong print fix: forces Chrome to respect fontSize scaling
+
   const printStyles = `
     @media print {
       @page {

@@ -1,4 +1,4 @@
-// src/templates/Bold.tsx
+
 import React, { type JSX } from "react";
 import type { ResumeData } from "../types/resume";
 
@@ -19,7 +19,7 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   } = data;
   const levelLabels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
 
-  // All sizes in pt units, scaled by fontSize
+
   const styles = {
     headerName: {
       fontSize: `${56 * fontSize}pt`,
@@ -54,7 +54,7 @@ const BoldTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   const sectionHeadingClass =
     "font-bold border-b-4 border-black pb-[calc(12pt*var(--vs))] mb-[calc(32pt*var(--vs))] uppercase tracking-wider text-black";
 
-  // Strong print fix: forces Chrome to respect fontSize scaling
+
   const printStyles = `
     @media print {
       @page {

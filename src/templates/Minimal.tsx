@@ -1,4 +1,4 @@
-// src/templates/Minimal.tsx
+
 import React, { type JSX } from 'react';
 import type { ResumeData } from '../types/resume';
 
@@ -18,7 +18,7 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     verticalSpacing = 1.0,
   } = data;
 
-  // All sizes in pt units, scaled by fontSize
+
   const styles = {
     headerName: {
       fontSize: `${42 * fontSize}pt`,
@@ -55,7 +55,7 @@ const MinimalTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   const sectionHeadingClass =
     "font-bold border-b border-gray-200 pb-[calc(8pt*var(--vs))] mb-[calc(20pt*var(--vs))] tracking-wide";
 
-  // Strong print fix: forces Chrome to respect fontSize scaling
+
   const printStyles = `
     @media print {
       @page {

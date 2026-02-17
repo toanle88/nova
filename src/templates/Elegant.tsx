@@ -1,4 +1,4 @@
-// src/templates/Elegant.tsx
+
 import React, { type JSX } from 'react';
 import type { ResumeData } from '../types/resume';
 
@@ -20,7 +20,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 
   const levelLabels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
 
-  // All sizes in pt units, scaled by fontSize
+
   const styles = {
     headerName: {
       fontSize: `${48 * fontSize}pt`,
@@ -52,7 +52,7 @@ const ElegantTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   const sectionHeadingClass =
     "font-serif font-bold border-b border-gray-300 pb-[calc(12pt*var(--vs))] mb-[calc(24pt*var(--vs))] tracking-wide text-gray-800";
 
-  // Strong print fix: forces Chrome to respect fontSize scaling
+
   const printStyles = `
     @media print {
       @page {

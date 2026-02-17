@@ -96,6 +96,6 @@ export const defaultResumeData: ResumeData = {
     "customSections",
   ],
   hiddenSections: [],
-  template: "classic", // Add default
-  accentColor: "#002E58", // Add default
+  template: "classic",
+  accentColor: "#002E58",
 };

@@ -1,4 +1,4 @@
-// src/templates/CreativeFlow.tsx
+
 import React, { type JSX } from 'react';
 import type { ResumeData } from '../types/resume';
 
@@ -18,7 +18,7 @@ const CreativeFlowTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     verticalSpacing = 1.0,
   } = data;
 
-  // All sizes in pt units, scaled by fontSize
+
   const styles = {
     headerName: {
       fontSize: `${60 * fontSize}pt`,
@@ -56,7 +56,7 @@ const CreativeFlowTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
     },
   };
 
-  // Strong print fix: forces Chrome to respect fontSize scaling
+
   const printStyles = `
     @media print {
       @page {
@@ -138,14 +138,12 @@ const CreativeFlowTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
         Experience
       </div>
       <div className="relative max-w-4xl mx-auto">
-        {/* Vertical timeline line */}
         <div
           className="absolute left-8 top-0 bottom-0 w-0.5"
           style={{ backgroundColor: accentColor + '40' }}
         />
         {experience.map((exp) => (
           <div key={exp.id} className={`relative flex items-start mb-[calc(48pt*var(--vs))]`}>
-            {/* Timeline dot */}
             <div
               className="absolute left-8 -translate-x-1/2 rounded-full border-4 border-white shadow-md z-10"
               style={{ ...styles.timelineDot, backgroundColor: accentColor }}

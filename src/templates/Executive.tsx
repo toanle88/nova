@@ -1,4 +1,4 @@
-// src/templates/Executive.tsx
+
 import React, { type JSX } from 'react';
 import type { ResumeData } from '../types/resume';
 
@@ -20,7 +20,7 @@ const ExecutiveTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 
   const levelLabels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
 
-  // All sizes in pt units, scaled by fontSize
+
   const styles = {
     headerName: {
       fontSize: `${52 * fontSize}pt`,
@@ -53,7 +53,7 @@ const ExecutiveTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   const sectionHeadingClass =
     "font-bold pb-[calc(12pt*var(--vs))] mb-[calc(24pt*var(--vs))] relative after:absolute after:bottom-0 after:left-0 after:h-1 after:w-20 after:bg-current";
 
-  // Strong print fix: forces Chrome to respect fontSize scaling
+
   const printStyles = `
     @media print {
       @page {

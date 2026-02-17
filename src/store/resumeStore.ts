@@ -1,4 +1,3 @@
-// src/store/resumeStore.ts
 import { create } from "zustand";
 import { defaultResumeData } from "../data/defaultResume";
 import type { ResumeData, Template } from "../types/resume";
@@ -6,52 +5,43 @@ import type { ResumeData, Template } from "../types/resume";
 interface ResumeStore {
   resumeData: ResumeData;
 
-  // Basic actions
   updateSection: <K extends keyof ResumeData>(
     section: K,
     value: ResumeData[K]
   ) => void;
   updateFullData: (data: ResumeData) => void;
 
-  // Template & Color Actions
   setTemplate: (template: Template) => void;
-  setAccentColor: (color: string) => void; // Add this
+  setAccentColor: (color: string) => void;
 
-  // Experience actions
   addExperience: (item: ResumeData["experience"][0]) => void;
   removeExperience: (id: string) => void;
 
-  // Education actions
   addEducation: (item: ResumeData["education"][0]) => void;
   removeEducation: (id: string) => void;
 
-  // Projects actions
   addProject: (item: ResumeData["projects"][0]) => void;
   removeProject: (id: string) => void;
 
-  // Skills actions
   addSkill: (item: ResumeData["skills"][0]) => void;
   removeSkill: (id: string) => void;
 
-  // Custom Sections actions
   addCustomSection: (section: ResumeData["customSections"][0]) => void;
   removeCustomSection: (id: string) => void;
 
-  // Section order & visibility
   updateSectionOrder: (order: string[]) => void;
   toggleSectionVisibility: (section: string) => void;
 
   setFontSize: (size: number) => void;
   setVerticalSpacing: (spacing: number) => void;
 
-  // Reset
   reset: () => void;
 }
 
 export const useResumeStore = create<ResumeStore>((set) => ({
   resumeData: defaultResumeData,
   template: "classic",
-  accentColor: "#002E58", // Initialize with a default
+  accentColor: "#002E58",
 
   setFontSize: (size) =>
     set((state) => ({
@@ -185,3 +175,4 @@ export const useResumeStore = create<ResumeStore>((set) => ({
       resumeData: defaultResumeData,
     }),
 }));
+

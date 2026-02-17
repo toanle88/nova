@@ -1,4 +1,4 @@
-// src/templates/Classic.tsx
+
 import React, { type JSX } from "react";
 import type { ResumeData } from "../types/resume";
 
@@ -20,7 +20,7 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 
   const levelLabels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
 
-  // All sizes in pt units, scaled by fontSize
+
   const styles = {
     headerName: {
       color: accentColor,
@@ -53,7 +53,7 @@ const ClassicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   const sectionHeadingClass =
     "font-bold border-b-2 border-gray-300 pb-[calc(8pt*var(--vs))] mb-[calc(6pt*var(--vs))] tracking-wide";
 
-  // Strong print fix: forces Chrome to respect your fontSize scaling
+
   const printStyles = `
     @media print {
       @page {

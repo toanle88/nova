@@ -1,4 +1,4 @@
-// src/templates/Academic.tsx
+
 import React, { type JSX } from 'react';
 import type { ResumeData } from '../types/resume';
 
@@ -20,7 +20,7 @@ const AcademicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
 
   const levelLabels = ['Beginner', 'Basic', 'Intermediate', 'Advanced', 'Expert'];
 
-  // All sizes in pt units, scaled by fontSize
+
   const styles = {
     headerName: {
       fontSize: `${52 * fontSize}pt`,
@@ -53,7 +53,7 @@ const AcademicTemplate: React.FC<{ data: ResumeData }> = ({ data }) => {
   const sectionHeadingClass =
     "font-serif font-bold pb-[calc(12pt*var(--vs))] mb-[calc(32pt*var(--vs))] border-b-2 tracking-wide";
 
-  // Strong print fix: forces Chrome to respect fontSize scaling
+
   const printStyles = `
     @media print {
       @page {
