@@ -1,73 +1,61 @@
-# React + TypeScript + Vite
+# Nova Resume Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Nova is a modern, interactive resume builder designed to help professionals create stunning, ATS-friendly resumes with ease. Built with React 19, TypeScript, and Tailwind CSS, Nova offers a seamless editing experience with real-time previews and multiple professional templates.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Real-time Preview**: See your changes instantly as you type.
+- **Multiple Templates**: Choose from a variety of professional designs (Classic, Elegant, Executive, etc.).
+- **Interactive Editors**: Easy-to-use forms for all resume sections (Heading, Experience, Education, Skills, etc.).
+- **Drag & Drop**: Reorder sections and list items effortlessly using `@dnd-kit`.
+- **Customization**: Adjust accent colors, font sizes, and vertical spacing to suit your style.
+- **Privacy First**: All data is stored locally in your browser. No personal data is sent to external servers.
+- **Export Options**: Save your progress as a JSON file or export as a high-quality PDF.
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: [React 19](https://react.dev/) (Vite)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + [DaisyUI](https://daisyui.com/)
+- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+- **Validation**: [Zod](https://zod.dev/)
+- **Drag & Drop**: [@dnd-kit](https://dnd-kit.com/)
+- **Testing**: [Vitest](https://vitest.dev/)
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/nova.git
+   cd nova
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 📜 Documentation
+
+For more detailed information about the project, check out:
+- [AGENT.md](./AGENT.md): Navigation map for the project.
+- [ARCHITECTURE.md](./ARCHITECTURE.md): Technical architecture and design patterns.
+- [QUALITY_SCORE.md](./QUALITY_SCORE.md): Resume quality metrics.
+- [SECURITY.md](./SECURITY.md): Privacy and security policies.
+- [ROADMAP.md](./ROADMAP.md): Future features and milestones.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
