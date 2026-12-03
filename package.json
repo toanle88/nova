@@ -1,7 +1,19 @@
 {
   "name": "nova",
-  "private": true,
   "version": "0.0.0",
+  "description": "A browser-based resume builder with live preview and PDF export.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/toanle88/nova.git"
+  },
+  "homepage": "https://github.com/toanle88/nova#readme",
+  "bugs": {
+    "url": "https://github.com/toanle88/nova/issues"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

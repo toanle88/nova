@@ -1,61 +1,79 @@
 # Nova Resume Builder
 
-Nova is a modern, interactive resume builder designed to help professionals create stunning, ATS-friendly resumes with ease. Built with React 19, TypeScript, and Tailwind CSS, Nova offers a seamless editing experience with real-time previews and multiple professional templates.
+Nova is a browser-based resume builder for creating and previewing resumes. It includes nine layouts, editable resume sections, and controls for color, font size, and spacing.
 
-## ✨ Features
+## Features
 
-- **Real-time Preview**: See your changes instantly as you type.
-- **Multiple Templates**: Choose from a variety of professional designs (Classic, Elegant, Executive, etc.).
-- **Interactive Editors**: Easy-to-use forms for all resume sections (Heading, Experience, Education, Skills, etc.).
-- **Drag & Drop**: Reorder sections and list items effortlessly using `@dnd-kit`.
-- **Customization**: Adjust accent colors, font sizes, and vertical spacing to suit your style.
-- **Privacy First**: All data is stored locally in your browser. No personal data is sent to external servers.
-- **Export Options**: Save your progress as a JSON file or export as a high-quality PDF.
+- Edit contact details, summary, experience, education, projects, skills, and custom sections.
+- Reorder sections and control their visibility.
+- Preview changes as you edit and choose from nine resume templates.
+- Adjust the accent color, font size, and vertical spacing.
+- Print or save a resume as PDF using your browser's print dialog.
+- Export and import resume data as JSON.
 
-## 🛠️ Tech Stack
+## Built with
 
-- **Framework**: [React 19](https://react.dev/) (Vite)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + [DaisyUI](https://daisyui.com/)
-- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
-- **Validation**: [Zod](https://zod.dev/)
-- **Drag & Drop**: [@dnd-kit](https://dnd-kit.com/)
-- **Testing**: [Vitest](https://vitest.dev/)
+- [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/) for development and production builds
+- [Tailwind CSS](https://tailwindcss.com/) and [DaisyUI](https://daisyui.com/) for styling
+- [Zustand](https://zustand.docs.pmnd.rs/) for in-memory application state
+- [Zod](https://zod.dev/) for validating imported resume files
 
-## 🚀 Getting Started
+## Privacy and data
 
-### Prerequisites
+Resume content is held in the browser while the app is open. Nova does not currently send resume content to a Nova server or save it automatically between sessions. Use **Save** to download a JSON backup and **Load** to restore one. PDF output is handled by your browser's print dialog.
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+The app currently loads web fonts from Google Fonts. When using the hosted app, the browser makes requests to Google to retrieve those fonts. See [SECURITY.md](SECURITY.md) for security and privacy reporting details.
 
-### Installation
+## Run locally
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/nova.git
-   cd nova
-   ```
+### Requirements
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+- Node.js `^20.19.0` or `>=22.12.0`
+- npm (included with Node.js)
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+### Setup
 
-## 📜 Documentation
+```bash
+git clone https://github.com/toanle88/nova.git
+cd nova
+npm ci
+npm run dev
+```
 
-For more detailed information about the project, check out:
-- [AGENT.md](./AGENT.md): Navigation map for the project.
-- [ARCHITECTURE.md](./ARCHITECTURE.md): Technical architecture and design patterns.
-- [QUALITY_SCORE.md](./QUALITY_SCORE.md): Resume quality metrics.
-- [SECURITY.md](./SECURITY.md): Privacy and security policies.
-- [ROADMAP.md](./ROADMAP.md): Future features and milestones.
+Vite prints the local development URL in the terminal. To create and preview a production build:
 
-## 📄 License
+```bash
+npm run build
+npm run preview
+```
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+## Available commands
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Type-check and build the production app. |
+| `npm run preview` | Serve the production build locally. |
+| `npm run lint` | Run ESLint. |
+| `npx vitest run` | Run the test suite once. |
+
+## Deployment
+
+The GitHub Actions workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the app and deploys it to Azure Static Web Apps when changes are pushed to `main`. Configure the `AZURE_STATIC_WEB_APPS_API_TOKEN` repository secret in GitHub Actions before enabling deployment. The production build is written to `dist/`.
+
+## Project documentation
+
+- [Architecture](ARCHITECTURE.md)
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Roadmap](ROADMAP.md)
+
+## Contributing
+
+Bug reports, ideas, and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+Nova is released under the [MIT License](LICENSE). Third-party dependencies and assets retain their respective licenses.
