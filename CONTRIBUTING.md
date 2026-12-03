@@ -11,17 +11,18 @@ Thanks for your interest in improving Nova. Contributions of bug fixes, document
 ## Development setup
 
 1. Fork and clone the repository.
-2. Install the supported Node.js version and dependencies with `npm ci`.
-3. Start the app with `npm run dev`.
+2. Install pnpm `11.9.0` and the supported Node.js version.
+3. Install dependencies with `pnpm install --frozen-lockfile`.
+4. Start the app with `pnpm dev`.
 
 ## Before opening a pull request
 
 Run the checks relevant to your change:
 
 ```bash
-npm run lint
-npx vitest run
-npm run build
+pnpm lint
+pnpm exec vitest run
+pnpm build
 ```
 
 Describe what changed, why it changed, and how you checked it. Include screenshots for changes to the interface when useful. Do not include real personal resume data in screenshots, fixtures, or commits.

@@ -3,11 +3,11 @@ FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable pnpm && pnpm install --frozen-lockfile
 
 COPY . ./
-RUN npm run build
+RUN pnpm build
 
 # runtime stage
 FROM nginx:1.27.3-alpine

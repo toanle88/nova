@@ -30,33 +30,33 @@ The app currently loads web fonts from Google Fonts. When using the hosted app, 
 ### Requirements
 
 - Node.js `^20.19.0` or `>=22.12.0`
-- npm (included with Node.js)
+- pnpm `11.9.0` (the repository pins this version in `package.json`)
 
 ### Setup
 
 ```bash
 git clone https://github.com/toanle88/nova.git
 cd nova
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 Vite prints the local development URL in the terminal. To create and preview a production build:
 
 ```bash
-npm run build
-npm run preview
+pnpm build
+pnpm preview
 ```
 
 ## Available commands
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the Vite development server. |
-| `npm run build` | Type-check and build the production app. |
-| `npm run preview` | Serve the production build locally. |
-| `npm run lint` | Run ESLint. |
-| `npx vitest run` | Run the test suite once. |
+| `pnpm dev` | Start the Vite development server. |
+| `pnpm build` | Type-check and build the production app. |
+| `pnpm preview` | Serve the production build locally. |
+| `pnpm lint` | Run ESLint. |
+| `pnpm exec vitest run` | Run the test suite once. |
 
 ## Deployment
 
