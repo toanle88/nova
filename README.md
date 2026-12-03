@@ -60,7 +60,7 @@ pnpm preview
 
 ## Deployment
 
-The GitHub Actions workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the app and deploys it to Azure Static Web Apps when changes are pushed to `main`. Configure the `AZURE_STATIC_WEB_APPS_API_TOKEN` repository secret in GitHub Actions before enabling deployment. The production build is written to `dist/`.
+The GitHub Actions workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the app with pnpm and deploys the prebuilt `dist/` directory to Azure Static Web Apps when changes are pushed to `main`. Configure the `AZURE_STATIC_WEB_APPS_API_TOKEN` repository secret in GitHub Actions before enabling deployment. Azure's build step is skipped because the workflow already creates the production build.
 
 ## Project documentation
 
